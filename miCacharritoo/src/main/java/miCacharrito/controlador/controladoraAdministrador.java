@@ -76,7 +76,7 @@ public class controladoraAdministrador {
         }
 
         return "Usuario o contraseña incorrectos";
-    }//d
+    }//dedos
     
     
 }

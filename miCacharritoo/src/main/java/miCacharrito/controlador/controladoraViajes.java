@@ -89,6 +89,6 @@ public class controladoraViajes {
             return "No se encontraron viajes";
         }
 
-        return v;
+        return v;//Panes
     }
 }
