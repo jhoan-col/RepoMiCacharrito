@@ -13,4 +13,4 @@ extends JpaRepository<DestinoModelo, String>{
 
     public List<DestinoModelo> findByNombreDestino(String nombreDestino);
 
-}
+}//Juanjose
