@@ -1,5 +1,8 @@
 package miCacharrito.controlador;
 
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,21 +65,24 @@ public class controladoraAdministrador {
         return a;
     }
 
-    // 🔐 LOGIN
+    // 🔐 LOGIN MEJORADO
     @PostMapping("/login/")
-    public Object login(@RequestBody AdministradorModelo a) {
+    public ResponseEntity<?> login(@RequestBody Map<String, String> credenciales) {
+        
+        String usuario = credenciales.get("usuario");
+        String contraseña = credenciales.get("contraseña");
 
         AdministradorModelo admin =
-                repositorioAdministrador.findByUsuarioAndContraseña(
-                        a.getUsuario(),
-                        a.getContraseña());
+                repositorioAdministrador.findByUsuarioAndContraseña(usuario, contraseña);
 
         if (admin != null) {
-            return admin;
+            return ResponseEntity.ok(admin);
         }
 
-        return "Usuario o contraseña incorrectos";
-    }//Sebastian22
+        // Si falla, retornamos código HTTP 401 (Unauthorized) en lugar de un código 200 normal
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario o contraseña incorrectos");
+    }
+
     
     
 }
