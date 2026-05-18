@@ -16,4 +16,7 @@ extends JpaRepository<ReservaModelo, Long>{
 
     public List<ReservaModelo> findByFechaReserva(LocalDate fechaReserva);
 
+    // Listar usuarios de un automovil
+    public List<ReservaModelo> findByIdViaje_IdAutomovil_IdAutomovil(String idAutomovil);
+
 }

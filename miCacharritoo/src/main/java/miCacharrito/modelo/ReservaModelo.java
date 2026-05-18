@@ -3,6 +3,7 @@ package miCacharrito.modelo;
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,6 +29,7 @@ public class ReservaModelo {
 
     @ManyToOne
     @JoinColumn(name = "id_administrador", referencedColumnName = "id_administrador")
+    @JsonIgnore
     private AdministradorModelo idAdministrador;
 
     @ManyToOne

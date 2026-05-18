@@ -1,16 +1,18 @@
 package miCacharrito.controlador;
 
-import java.util.Map;
-import org.springframework.http.HttpStatus;
-
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import miCacharrito.modelo.AdministradorModelo;
+import miCacharrito.modelo.ReservaModelo;
 import miCacharrito.repositorio.AdministradorRepositorio;
+import miCacharrito.repositorio.ReservaRepositorio;
 
 @RestController
 @RequestMapping("/administrador/a/")
@@ -19,6 +21,9 @@ public class controladoraAdministrador {
 
     @Autowired
     private AdministradorRepositorio repositorioAdministrador;
+
+    @Autowired
+    private ReservaRepositorio repositorioReserva;
 
     @GetMapping("/listarTodo/")
     public List<AdministradorModelo> mostrarTodos() {
@@ -65,7 +70,7 @@ public class controladoraAdministrador {
         return a;
     }
 
-    // 🔐 LOGIN MEJORADO
+    // LOGIN
     @PostMapping("/login/")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credenciales) {
         
@@ -79,10 +84,63 @@ public class controladoraAdministrador {
             return ResponseEntity.ok(admin);
         }
 
-        // Si falla, retornamos código HTTP 401 (Unauthorized) en lugar de un código 200 normal
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario o contraseña incorrectos");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body("Usuario o contraseña incorrectos");
     }
 
+    // Listar reservas del dia
+    @GetMapping("/listarReservasDia/")
+    public Object listarReservasDia() {
+
+        LocalDate fechaActual = LocalDate.now();
+
+        List<ReservaModelo> reservas =
+                repositorioReserva.findByFechaReserva(fechaActual);
+
+        if (reservas.isEmpty()) {
+            return "No hay reservas para hoy";
+        }
+
+        return reservas;
+    }
+
+    // Listar usuarios de un automovil
+    @GetMapping("/listarUsuariosAutomovil/")
+    public Object listarUsuariosAutomovil(
+            @RequestParam("idAutomovil") String idAutomovil) {
+
+        List<ReservaModelo> reservas =
+                repositorioReserva
+                .findByIdViaje_IdAutomovil_IdAutomovil(idAutomovil);
+
+        if (reservas.isEmpty()) {
+            return "No hay usuarios en este automovil";
+        }
+
+        return reservas.stream()
+                .map(ReservaModelo::getIdUsuario)
+                .distinct()
+                .toList();
+    }
     
-    
+ // Registrar pago de una reserva
+    @PutMapping("/registrarPago/")
+    public Object registrarPago(
+            @RequestParam("idReserva") Long idReserva) {
+
+        if (repositorioReserva.existsById(idReserva)) {
+
+            ReservaModelo reserva =
+                    repositorioReserva.findById(idReserva).get();
+
+            reserva.setEstado("Pagada");
+
+            repositorioReserva.save(reserva);
+
+            return "Pago registrado correctamente";
+        }
+
+        return "Reserva no encontrada";
+    }//Pan de queso
+
 }
