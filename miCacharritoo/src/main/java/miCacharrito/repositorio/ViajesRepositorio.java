@@ -15,5 +15,11 @@ extends JpaRepository<ViajesModelo, Long>{
     public List<ViajesModelo> findByFecha(LocalDate fecha);
 
     public List<ViajesModelo> findByPuestosDisponibles(int puestosDisponibles);
+    
+    //Sebastian - Usuario
+    public List<ViajesModelo>
+    findByIdDestino_IdDestinoAndFecha(
+            Long idDestino,
+            LocalDate fecha);
 
 }
