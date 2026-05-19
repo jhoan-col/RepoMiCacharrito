@@ -113,7 +113,7 @@ public class controladoraUsuarios {
     // Buscar viajes
     @GetMapping("/buscarViaje/")
     public Object buscarViaje(
-
+ 
             @RequestParam("idDestino")
             Long idDestino,
 
@@ -132,4 +132,6 @@ public class controladoraUsuarios {
 
         return viajes;
     }
+    
+    //
 }

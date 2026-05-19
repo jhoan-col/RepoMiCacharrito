@@ -29,23 +29,26 @@ public class controladoraAdministrador {
 
     @Autowired
     private ReservaRepositorio repositorioReserva;
-    
+
     @Autowired
     private UsuarioRepositorio repositorioUsuario;
 
     @Autowired
     private ViajesRepositorio repositorioViaje;
-    
 
     @GetMapping("/listarTodo/")
     public List<AdministradorModelo> mostrarTodos() {
+
         return repositorioAdministrador.findAll();
     }
 
     @GetMapping("/buscarId/")
-    public Object buscarId(@RequestParam("idAdministrador") int idAdministrador) {
+    public Object buscarId(
+            @RequestParam("idAdministrador")
+            int idAdministrador) {
 
         if (repositorioAdministrador.existsById(idAdministrador)) {
+
             return repositorioAdministrador.findById(idAdministrador).get();
         }
 
@@ -53,17 +56,23 @@ public class controladoraAdministrador {
     }
 
     @PostMapping("/guardarAdministrador/")
-    public ResponseEntity<AdministradorModelo> guardar(@RequestBody AdministradorModelo a) {
+    public ResponseEntity<AdministradorModelo> guardar(
+            @RequestBody AdministradorModelo a) {
 
         repositorioAdministrador.save(a);
+
         return ResponseEntity.ok(a);
     }
 
     @DeleteMapping("/eliminarAdministrador/")
-    public String eliminar(@RequestParam("idAdministrador") int idAdministrador) {
+    public String eliminar(
+            @RequestParam("idAdministrador")
+            int idAdministrador) {
 
         if (repositorioAdministrador.existsById(idAdministrador)) {
+
             repositorioAdministrador.deleteById(idAdministrador);
+
             return "Administrador eliminado";
         }
 
@@ -71,11 +80,15 @@ public class controladoraAdministrador {
     }
 
     @GetMapping("/buscarUsuario/")
-    public Object buscarUsuario(@RequestParam("usuario") String usuario) {
+    public Object buscarUsuario(
+            @RequestParam("usuario")
+            String usuario) {
 
-        List<AdministradorModelo> a = repositorioAdministrador.findByUsuario(usuario);
+        List<AdministradorModelo> a =
+                repositorioAdministrador.findByUsuario(usuario);
 
         if (a.isEmpty()) {
+
             return "Administrador no encontrado";
         }
 
@@ -84,19 +97,28 @@ public class controladoraAdministrador {
 
     // LOGIN
     @PostMapping("/login/")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> credenciales) {
-        
-        String usuario = credenciales.get("usuario");
-        String contraseña = credenciales.get("contraseña");
+    public ResponseEntity<?> login(
+            @RequestBody Map<String, String> credenciales) {
+
+        String usuario =
+                credenciales.get("usuario");
+
+        String contraseña =
+                credenciales.get("contraseña");
 
         AdministradorModelo admin =
-                repositorioAdministrador.findByUsuarioAndContraseña(usuario, contraseña);
+                repositorioAdministrador
+                .findByUsuarioAndContraseña(
+                        usuario,
+                        contraseña);
 
         if (admin != null) {
+
             return ResponseEntity.ok(admin);
         }
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
                 .body("Usuario o contraseña incorrectos");
     }
 
@@ -104,12 +126,15 @@ public class controladoraAdministrador {
     @GetMapping("/listarReservasDia/")
     public Object listarReservasDia() {
 
-        LocalDate fechaActual = LocalDate.now();
+        LocalDate fechaActual =
+                LocalDate.now();
 
         List<ReservaModelo> reservas =
-                repositorioReserva.findByFechaReserva(fechaActual);
+                repositorioReserva
+                .findByFechaReserva(fechaActual);
 
         if (reservas.isEmpty()) {
+
             return "No hay reservas para hoy";
         }
 
@@ -119,13 +144,16 @@ public class controladoraAdministrador {
     // Listar usuarios de un automovil
     @GetMapping("/listarUsuariosAutomovil/")
     public Object listarUsuariosAutomovil(
-            @RequestParam("idAutomovil") String idAutomovil) {
+            @RequestParam("idAutomovil")
+            String idAutomovil) {
 
         List<ReservaModelo> reservas =
                 repositorioReserva
-                .findByIdViaje_IdAutomovil_IdAutomovil(idAutomovil);
+                .findByIdViaje_IdAutomovil_IdAutomovil(
+                        idAutomovil);
 
         if (reservas.isEmpty()) {
+
             return "No hay usuarios en este automovil";
         }
 
@@ -134,11 +162,12 @@ public class controladoraAdministrador {
                 .distinct()
                 .toList();
     }
-    
- // Registrar pago de una reserva
+
+    // Registrar pago de una reserva
     @PutMapping("/registrarPago/")
     public Object registrarPago(
-            @RequestParam("idReserva") Long idReserva) {
+            @RequestParam("idReserva")
+            Long idReserva) {
 
         if (repositorioReserva.existsById(idReserva)) {
 
@@ -153,13 +182,13 @@ public class controladoraAdministrador {
         }
 
         return "Reserva no encontrada";
-    }//Pan de queso
+    }
 
-    
- // Cancelar reservacion
+    // Cancelar reservacion
     @PutMapping("/cancelarReservacion/")
     public Object cancelarReservacion(
-            @RequestParam("idReserva") Long idReserva) {
+            @RequestParam("idReserva")
+            Long idReserva) {
 
         if (repositorioReserva.existsById(idReserva)) {
 
@@ -168,11 +197,13 @@ public class controladoraAdministrador {
 
             // Validar si ya esta cancelada
             if (reserva.getEstado().equalsIgnoreCase("Cancelada")) {
+
                 return "Esta reserva ya se cancelo";
             }
 
             // Validar si ya esta pagada
             if (reserva.getEstado().equalsIgnoreCase("Pagada")) {
+
                 return "Esta reserva ya se pago, no se puede cancelar";
             }
 
@@ -191,29 +222,40 @@ public class controladoraAdministrador {
 
         return "Reservacion no encontrada";
     }
-    
-    
- // Realizar reservacion a un usuario
+
+    // Realizar reservacion a un usuario
     @PostMapping("/realizarReservacion/")
     public Object realizarReservacion(
-            @RequestParam("idUsuario") String idUsuario,
-            @RequestParam("idAdministrador") int idAdministrador,
-            @RequestParam("idViaje") Long idViaje,
-            @RequestParam("numeroPuesto") int numeroPuesto,
-            @RequestParam("totalPagar") double totalPagar) {
+            @RequestParam("idUsuario")
+            String idUsuario,
+
+            @RequestParam("idAdministrador")
+            int idAdministrador,
+
+            @RequestParam("idViaje")
+            Long idViaje,
+
+            @RequestParam("numeroPuesto")
+            int numeroPuesto,
+
+            @RequestParam("totalPagar")
+            double totalPagar) {
 
         // Validar usuario
         if (!repositorioUsuario.existsById(idUsuario)) {
+
             return "El usuario no existe, primero debe registrarlo";
         }
 
         // Validar administrador
         if (!repositorioAdministrador.existsById(idAdministrador)) {
+
             return "Administrador no encontrado";
         }
 
         // Validar viaje
         if (!repositorioViaje.existsById(idViaje)) {
+
             return "Viaje no encontrado";
         }
 
@@ -226,10 +268,13 @@ public class controladoraAdministrador {
         ViajesModelo viaje =
                 repositorioViaje.findById(idViaje).get();
 
-        ReservaModelo reserva = new ReservaModelo();
+        ReservaModelo reserva =
+                new ReservaModelo();
 
         reserva.setIdUsuario(usuario);
+
         reserva.setIdAdministrador(administrador);
+
         reserva.setIdViaje(viaje);
 
         reserva.setEstado("Reservada");
@@ -244,27 +289,32 @@ public class controladoraAdministrador {
 
         return "Reservacion realizada correctamente";
     }
-    
- // Modificar datos de una reservacion
+
+    // Modificar datos de una reservacion
     @PutMapping("/modificarReservacion/")
     public Object modificarReservacion(
 
-            @RequestParam("idReserva") Long idReserva,
+            @RequestParam("idReserva")
+            Long idReserva,
 
-            @RequestParam(value = "idViaje",
+            @RequestParam(
+                    value = "idViaje",
                     required = false)
             Long idViaje,
 
-            @RequestParam(value = "numeroPuesto",
+            @RequestParam(
+                    value = "numeroPuesto",
                     required = false)
             Integer numeroPuesto,
 
-            @RequestParam(value = "totalPagar",
+            @RequestParam(
+                    value = "totalPagar",
                     required = false)
             Double totalPagar) {
 
         // Validar reserva
         if (!repositorioReserva.existsById(idReserva)) {
+
             return "Reservacion no encontrada";
         }
 
@@ -275,6 +325,7 @@ public class controladoraAdministrador {
         if (idViaje != null) {
 
             if (!repositorioViaje.existsById(idViaje)) {
+
                 return "Viaje no encontrado";
             }
 
@@ -300,6 +351,4 @@ public class controladoraAdministrador {
 
         return "Reservacion modificada correctamente";
     }
-    
-    
 }

@@ -91,4 +91,33 @@ public class controladoraViajes {
 
         return v;//Panes
     }
+    
+    
+    //listar viajes disponibles
+    @GetMapping("/listarDisponibilidad/")
+    public Object listarDisponibilidad(
+            @RequestParam("idViaje") Long idViaje) {
+
+        if (!repositorioViajes.existsById(idViaje)) {
+
+            return "Viaje no encontrado";
+        }
+
+        ViajesModelo viaje =
+                repositorioViajes.findById(idViaje).get();
+
+        // Validar fecha del viaje
+        if (viaje.getFecha().isBefore(LocalDate.now())) {
+
+            return "El viaje no esta disponible porque la fecha ya paso";
+        }
+
+        // Validar puestos disponibles
+        if (viaje.getPuestosDisponibles() <= 0) {
+
+            return "El viaje no esta disponible porque esta lleno";
+        }
+
+        return "El viaje esta disponible";
+    }
 }
