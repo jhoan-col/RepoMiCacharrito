@@ -13,4 +13,6 @@ extends JpaRepository<DestinoModelo, String>{
 
     public List<DestinoModelo> findByNombreDestino(String nombreDestino);
 
+    public List<DestinoModelo> findByTarifaDestino(double tarifaDestino);
+
 }//Maicol
