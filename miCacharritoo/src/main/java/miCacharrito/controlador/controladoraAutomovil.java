@@ -28,14 +28,13 @@ public class controladoraAutomovil {
         return "Automóvil no encontrado";
     }
 
-    @GetMapping("/buscarDestino/")
-    public Object buscarDestino(@RequestParam("destino") String destino) {
-        List<AutomovilModelo> lista =
-            repositorioAutomovil.findByDestinoAndEstado(destino, "activo");
-        if (lista.isEmpty()) {
-            return "No hay automóviles disponibles para ese destino";
+    @GetMapping("/buscarNumero/")
+    public Object buscarNumero(@RequestParam("numeroAutomovil") String numeroAutomovil) {
+        AutomovilModelo a = repositorioAutomovil.findByNumeroAutomovil(numeroAutomovil);
+        if (a != null) {
+            return a;
         }
-        return lista;
+        return "Automóvil no encontrado";
     }
 
     @PostMapping("/guardarAutomovil/")

@@ -8,7 +8,6 @@ import miCacharrito.modelo.AutomovilModelo;
 @Repository
 public interface AutomovilRepositorio extends JpaRepository<AutomovilModelo, Integer> {
 
-    List<AutomovilModelo> findByDestino(String destino);
-    List<AutomovilModelo> findByEstado(String estado);
-    List<AutomovilModelo> findByDestinoAndEstado(String destino, String estado);
+    AutomovilModelo findByNumeroAutomovil(String numeroAutomovil);
+    List<AutomovilModelo> findByCapacidad(Integer capacidad);
 }

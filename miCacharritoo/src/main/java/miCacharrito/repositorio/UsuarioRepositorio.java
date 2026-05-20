@@ -10,4 +10,5 @@ public interface UsuarioRepositorio extends JpaRepository<UsuarioModelo, Integer
 
     UsuarioModelo findByCedula(String cedula);
     List<UsuarioModelo> findByNombre(String nombre);
+
 }
