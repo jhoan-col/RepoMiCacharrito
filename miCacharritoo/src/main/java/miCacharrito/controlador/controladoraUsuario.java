@@ -1,5 +1,6 @@
 package miCacharrito.controlador;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,8 +8,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import miCacharrito.modelo.UsuarioModelo;
 import miCacharrito.modelo.ReservaModelo;
+import miCacharrito.modelo.ViajesModelo;
 import miCacharrito.repositorio.UsuarioRepositorio;
 import miCacharrito.repositorio.ReservaRepositorio;
+import miCacharrito.repositorio.ViajesRepositorio;
 
 @RestController
 @RequestMapping("/usuario/u/")
@@ -20,6 +23,9 @@ public class controladoraUsuario {
 
     @Autowired
     private ReservaRepositorio repositorioReserva;
+
+    @Autowired
+    private ViajesRepositorio repositorioViajes;
 
     @GetMapping("/listarTodo/")
     public List<UsuarioModelo> mostrarTodos() {
@@ -67,6 +73,23 @@ public class controladoraUsuario {
             return "Usuario eliminado";
         }
         return "Usuario no existe";
+    }
+
+    @GetMapping("/buscarViaje/")
+    public Object buscarViaje(@RequestParam("destino") String destino,
+                              @RequestParam("fecha") LocalDate fecha) {
+        List<ViajesModelo> todos = repositorioViajes.findByFecha(fecha);
+        List<ViajesModelo> resultado = new ArrayList<>();
+        for (ViajesModelo v : todos) {
+            if (v.getIdDestino().getNombreDestino()
+                    .equalsIgnoreCase(destino)) {
+                resultado.add(v);
+            }
+        }
+        if (resultado.isEmpty()) {
+            return "No hay viajes disponibles";
+        }
+        return resultado;
     }
 
     @PostMapping("/realizarReserva/")

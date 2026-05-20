@@ -13,10 +13,10 @@ public class AutomovilModelo {
     @Column(name = "id_automovil")
     private Integer idAutomovil;
 
-    @Column(name = "numero_automovil", length = 50, nullable = false, unique = true)
+    @Column(name = "numero_auto", nullable = false, unique = true)
     private String numeroAutomovil;
 
-    @Column(name = "capacidad", nullable = false)
+    @Column(name = "capacidad_puestos", nullable = false)
     private Integer capacidad;
 
     public AutomovilModelo() {}

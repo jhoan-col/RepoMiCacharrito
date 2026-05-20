@@ -37,6 +37,14 @@ public class controladoraAutomovil {
         return "Automóvil no encontrado";
     }
 
+    @GetMapping("/obtenerCapacidad/")
+    public Object obtenerCapacidad(@RequestParam("idAutomovil") int idAutomovil) {
+        if (repositorioAutomovil.existsById(idAutomovil)) {
+            return repositorioAutomovil.findById(idAutomovil).get().obtenerCapacidad();
+        }
+        return "Automóvil no encontrado";
+    }
+
     @PostMapping("/guardarAutomovil/")
     public ResponseEntity<AutomovilModelo> guardar(@RequestBody AutomovilModelo a) {
         repositorioAutomovil.save(a);
