@@ -89,7 +89,7 @@ public class controladoraViajes {
             return "No se encontraron viajes";
         }
 
-        return v;//Panes
+        return v;//Panesz  
     }
     
     
@@ -120,4 +120,29 @@ public class controladoraViajes {
 
         return "El viaje esta disponible";
     }
+    
+    //verificar puestos disponibles
+    @GetMapping("/verificarPuestos/")
+    public Object verificarPuestos(
+            @RequestParam("idViaje") Long idViaje) {
+
+        if (!repositorioViajes.existsById(idViaje)) {
+
+            return "Viaje no encontrado";
+        }
+
+        ViajesModelo viaje =
+                repositorioViajes.findById(idViaje).get();
+
+        if (viaje.getPuestosDisponibles() > 0) {
+
+            return "Hay " +
+                    viaje.getPuestosDisponibles() +
+                    " puestos disponibles";
+        }
+
+        return "No hay puestos disponibles";
+    }
+    
+    
 }
