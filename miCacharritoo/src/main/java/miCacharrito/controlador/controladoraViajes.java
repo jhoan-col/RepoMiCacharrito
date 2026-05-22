@@ -93,56 +93,68 @@ public class controladoraViajes {
     }
     
     
-    //listar viajes disponibles
+    
+    
+    
+    
+    // 1. LISTAR DISPONIBILIDAD (Para la búsqueda de usuarios)
+    // Según el texto: "elegir el destino y la fecha, el sistema mostrará un listado de disponibilidad"
     @GetMapping("/listarDisponibilidad/")
     public Object listarDisponibilidad(
-            @RequestParam("idViaje") Long idViaje) {
+            @RequestParam("idDestino") Long idDestino,
+            @RequestParam("fecha") LocalDate fecha) {
 
-        if (!repositorioViajes.existsById(idViaje)) {
+        // Buscar viajes que coincidan con el destino y la fecha
+        List<ViajesModelo> viajes = 
+                repositorioViajes.findByIdDestino_IdDestinoAndFecha(idDestino, fecha);
 
-            return "Viaje no encontrado";
+        // Filtrar y dejar solo los que tienen puestos disponibles y cuya fecha sea futura o actual
+        List<ViajesModelo> viajesDisponibles = viajes.stream()
+                .filter(viaje -> viaje.getPuestosDisponibles() > 0 
+                              && !viaje.getFecha().isBefore(LocalDate.now()))
+                .collect(java.util.stream.Collectors.toList());
+
+        if (viajesDisponibles.isEmpty()) {
+            return "No hay viajes disponibles para esa fecha y destino";
         }
 
-        ViajesModelo viaje =
-                repositorioViajes.findById(idViaje).get();
-
-        // Validar fecha del viaje
-        if (viaje.getFecha().isBefore(LocalDate.now())) {
-
-            return "El viaje no esta disponible porque la fecha ya paso";
-        }
-
-        // Validar puestos disponibles
-        if (viaje.getPuestosDisponibles() <= 0) {
-
-            return "El viaje no esta disponible porque esta lleno";
-        }
-
-        return "El viaje esta disponible";
+        // Retorna la lista con horas, puestos y automóvil (están dentro del modelo)
+        return viajesDisponibles;
     }
     
-    //verificar puestos disponibles
+    // 2. VERIFICAR PUESTOS DISPONIBLES (Para el frontend, devolver mensaje de estado)
     @GetMapping("/verificarPuestos/")
     public Object verificarPuestos(
             @RequestParam("idViaje") Long idViaje) {
 
         if (!repositorioViajes.existsById(idViaje)) {
-
             return "Viaje no encontrado";
         }
 
-        ViajesModelo viaje =
-                repositorioViajes.findById(idViaje).get();
+        ViajesModelo viaje = repositorioViajes.findById(idViaje).get();
 
         if (viaje.getPuestosDisponibles() > 0) {
-
-            return "Hay " +
-                    viaje.getPuestosDisponibles() +
-                    " puestos disponibles";
+            return "Hay " + viaje.getPuestosDisponibles() + " puestos disponibles";
         }
 
         return "No hay puestos disponibles";
     }
     
+    // 3. OBTENER PUESTOS DISPONIBLES (Para la lógica interna/matemática del sistema o admin)
+    @GetMapping("/obtenerPuestos/")
+    public int obtenerPuestosDisponibles(
+            @RequestParam("idViaje") Long idViaje) {
+
+        if (!repositorioViajes.existsById(idViaje)) {
+            // Retorna un número o un código que indique error (por ejemplo -1 o 0)
+            return 0; 
+        }
+
+        ViajesModelo viaje = repositorioViajes.findById(idViaje).get();
+
+        // Retorna estrictamente el número de puestos como un entero (int)
+        return viaje.getPuestosDisponibles();
+    }
+
     
 }
