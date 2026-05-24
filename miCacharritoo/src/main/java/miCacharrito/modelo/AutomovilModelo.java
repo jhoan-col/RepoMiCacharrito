@@ -6,50 +6,35 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "automoviles")
+@Table(name = "automovil")
 public class AutomovilModelo {
 
     @Id
     @Column(name = "id_automovil")
-    private String idAutomovil;
+    private Integer idAutomovil;
 
-    @Column(name = "capacidad")
-    private int capacidad;
+    @Column(name = "numero_auto", nullable = false, unique = true)
+    private String numeroAutomovil;
 
-    @Column(name = "numero_automovil")
-    private int numeroAutomovil;
+    @Column(name = "capacidad_puestos", nullable = false)
+    private Integer capacidad;
 
-    public AutomovilModelo() {
+    public AutomovilModelo() {}
 
-    }
-
-    public AutomovilModelo(String idAutomovil, int capacidad, int numeroAutomovil) {
+    public AutomovilModelo(Integer idAutomovil, String numeroAutomovil, Integer capacidad) {
         this.idAutomovil = idAutomovil;
-        this.capacidad = capacidad;
         this.numeroAutomovil = numeroAutomovil;
-    }
-
-    public String getIdAutomovil() {
-        return idAutomovil;
-    }
-
-    public void setIdAutomovil(String idAutomovil) {
-        this.idAutomovil = idAutomovil;
-    }
-
-    public int getCapacidad() {
-        return capacidad;
-    }
-
-    public void setCapacidad(int capacidad) {
         this.capacidad = capacidad;
     }
 
-    public int getNumeroAutomovil() {
-        return numeroAutomovil;
-    }
+    public Integer getIdAutomovil() { return idAutomovil; }
+    public void setIdAutomovil(Integer idAutomovil) { this.idAutomovil = idAutomovil; }
 
-    public void setNumeroAutomovil(int numeroAutomovil) {
-        this.numeroAutomovil = numeroAutomovil;
-    }
+    public String getNumeroAutomovil() { return numeroAutomovil; }
+    public void setNumeroAutomovil(String numeroAutomovil) { this.numeroAutomovil = numeroAutomovil; }
+
+    public Integer getCapacidad() { return capacidad; }
+    public void setCapacidad(Integer capacidad) { this.capacidad = capacidad; }
+
+    public Integer obtenerCapacidad() { return this.capacidad; }
 }
