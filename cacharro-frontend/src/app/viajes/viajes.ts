@@ -6,6 +6,7 @@ import { ViajesService } from '../servicios/viajes';
 
 @Component({
   selector: 'app-viajes',
+  standalone: true,
   imports: [FormsModule, CommonModule],
   templateUrl: './viajes.html',
   styleUrl: './viajes.css',
