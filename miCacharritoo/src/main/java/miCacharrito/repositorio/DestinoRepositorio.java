@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import miCacharrito.modelo.DestinoModelo;
 
 @Repository
-public interface DestinoRepositorio 
+public interface DestinoRepositorio
 extends JpaRepository<DestinoModelo, String>{
 
     public List<DestinoModelo> findByNombreDestino(String nombreDestino);
