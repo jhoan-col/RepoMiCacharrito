@@ -36,14 +36,6 @@ public class controladoraReserva {
         return "Reserva no encontrada";
     }
 
-    @PostMapping("/guardarReserva/")
-    public ResponseEntity<ReservaModelo> guardar(
-            @RequestBody ReservaModelo r) {
-
-        repositorioReserva.save(r);
-
-        return ResponseEntity.ok(r);
-    }
 
     @DeleteMapping("/eliminarReserva/")
     public String eliminar(
@@ -65,8 +57,8 @@ public class controladoraReserva {
             String estado) {
 
         List<ReservaModelo> r =
-                repositorioReserva
-                .findByEstado(estado);
+                repositorioReserva.findByEstado(
+                        estado);
 
         if (r.isEmpty()) {
 
@@ -82,8 +74,7 @@ public class controladoraReserva {
             LocalDate fechaReserva) {
 
         List<ReservaModelo> r =
-                repositorioReserva
-                .findByFechaReserva(
+                repositorioReserva.findByFechaReserva(
                         fechaReserva);
 
         if (r.isEmpty()) {
@@ -95,92 +86,44 @@ public class controladoraReserva {
     }
 
     
-    @PutMapping("/asignarPuesto/")
-    public Object asignarPuesto(
-
-            @RequestParam("idReserva") Long idReserva,
-            @RequestParam("numeroPuesto") int numeroPuesto) {
-
-        if (repositorioReserva.existsById(idReserva)) {
-
-            ReservaModelo r =
-                    repositorioReserva
-                    .findById(idReserva).get();
-
-            r.setNumeroPuesto(numeroPuesto);
-
-            repositorioReserva.save(r);
-
-            return "Puesto asignado correctamente";
-        }
-
-        return "Reserva no encontrada";
-    }
-    
-    
-    @PutMapping("/confirmarReserva/")
-    public Object confirmarReserva(
-            
+    @GetMapping("/consultarReserva/")
+    public Object consultarReserva(
             @RequestParam("idReserva") Long idReserva) {
 
         if (repositorioReserva.existsById(idReserva)) {
 
-            ReservaModelo r =
-                    repositorioReserva
-                    .findById(idReserva).get();
-
-            r.setEstado("Confirmada");
-
-            repositorioReserva.save(r);
-
-            return "Reserva confirmada";
+            return repositorioReserva.findById(idReserva).get();
         }
 
         return "Reserva no encontrada";
     }
-    
-    
+
+    /*
+     * CANCELAR RESERVA
+     * SOLO SI ESTA EN ESTADO ASIGNADO
+     */
     @PutMapping("/cancelarReserva/")
-    public Object cancelarReserva(
-
+    public String cancelarReserva(
             @RequestParam("idReserva") Long idReserva) {
 
-        if (repositorioReserva.existsById(idReserva)) {
+        if (!repositorioReserva.existsById(idReserva)) {
 
-            ReservaModelo r =
-                    repositorioReserva
-                    .findById(idReserva).get();
-
-            r.setEstado("Cancelada");
-
-            repositorioReserva.save(r);
-
-            return "Reserva cancelada";
+            return "Reserva no encontrada";
         }
 
-        return "Reserva no encontrada";
-    }
-    
-    
-    @PutMapping("/registrarPago/")
-    public Object registrarPago(
+        ReservaModelo reserva =
+                repositorioReserva.findById(idReserva)
+                        .get();
 
-            @RequestParam("idReserva") Long idReserva) {
+        if (!reserva.getEstado().equalsIgnoreCase("asignado")) {
 
-        if (repositorioReserva.existsById(idReserva)) {
-
-            ReservaModelo r =
-                    repositorioReserva
-                    .findById(idReserva).get();
-
-            r.setEstado("Pagada");
-
-            repositorioReserva.save(r);
-
-            return "Pago registrado correctamente";
+            return "no se puede cancelar la reserva por que esta pagado o cancelado";
         }
 
-        return "Reserva no encontrada";
+        reserva.setEstado("cancelado");
+
+        repositorioReserva.save(reserva);
+
+        return "Reserva cancelada correctamente";
     }
-    
 }

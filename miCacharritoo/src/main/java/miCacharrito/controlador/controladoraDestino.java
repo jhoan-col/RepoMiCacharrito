@@ -74,24 +74,20 @@ public class controladoraDestino {
 
         return d;
     }
-    
-    
+
     @GetMapping("/buscarTarifa/")
     public Object buscarTarifa(
-            @RequestParam("tarifaDestino")
-            double tarifaDestino) {
+            @RequestParam("idDestino") String idDestino) {
 
-        List<DestinoModelo> d =
-                repositorioDestino
-                .findByTarifaDestino(
-                        tarifaDestino);
+        if (repositorioDestino.existsById(idDestino)) {
 
-        if (d.isEmpty()) {
+            DestinoModelo destino =
+                    repositorioDestino.findById(idDestino).get();
 
-            return "No se encontraron destinos";
+            return destino.getTarifaDestino();
         }
 
-        return d;
+        return "Destino no encontrado";
     }
-    
+
 }
