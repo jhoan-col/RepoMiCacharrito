@@ -1,0 +1,74 @@
+<div class="container py-4">
+    <h1 class="fw-bold text-primary mb-4">Panel de Administrador</h1>
+
+    <!-- Sección 1: Acciones Principales -->
+    <div class="row g-3 mb-4">
+        <!-- Botón para listar reservas del día -->
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100 py-3" (click)="listarReservasDelDia()">
+                <i class="bi bi-calendar-day-fill me-2"></i> Listar Reservas de Hoy
+            </button>
+        </div>
+        <!-- Botón para abrir modal de nueva reserva -->
+        <div class="col-md-4">
+            <button class="btn btn-success w-100 py-3" (click)="abrirModalNuevaReserva()">
+                <i class="bi bi-plus-circle-fill me-2"></i> Realizar Nueva Reserva
+            </button>
+        </div>
+        <!-- Botón para abrir modal de búsqueda -->
+        <div class="col-md-4">
+            <button class="btn btn-info w-100 py-3 text-white" (click)="abrirModalBusqueda()">
+                <i class="bi bi-search me-2"></i> Buscar Usuarios por Auto
+            </button>
+        </div>
+    </div>
+
+    <!-- Sección 2: Tabla de Reservas del Día -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">Reservas del Día</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+                    <thead class="text-center">
+                        <tr>
+                            <th>ID Reserva</th>
+                            <th>Usuario</th>
+                            <th>Viaje</th>
+                            <th>Puesto</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center">
+                        <!-- Aquí se iterarían las reservas del día -->
+                        @for (reserva of reservasDelDia(); track reserva.idReserva) {
+                        <tr>
+                            <td>{{ reserva.idReserva }}</td>
+                            <td>{{ reserva.idUsuario.nombre }}</td>
+                            <td>{{ reserva.idViaje.origen }} - {{ reserva.idViaje.destino }}</td>
+                            <td>{{ reserva.numeroPuesto }}</td>
+                            <td><span class="badge" [ngClass]="{'bg-success': reserva.estado === 'Pagada', 'bg-warning': reserva.estado === 'Reservada', 'bg-danger': reserva.estado === 'Cancelada'}">{{ reserva.estado }}</span></td>
+                            <td>{{ reserva.totalPagar | currency }}</td>
+                            <td class="d-flex gap-2 justify-content-center">
+                                <button class="btn btn-sm btn-outline-success" (click)="registrarPago(reserva.idReserva)" [disabled]="reserva.estado !== 'Reservada'">Pagar</button>
+                                <button class="btn btn-sm btn-outline-warning" (click)="abrirModalModificar(reserva)">Editar</button>
+                                <button class="btn btn-sm btn-outline-danger" (click)="cancelarReserva(reserva.idReserva)" [disabled]="reserva.estado !== 'Reservada'">Cancelar</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">No hay reservas para mostrar. Haz clic en "Listar Reservas de Hoy".</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Aquí irían los modales para "Realizar Reserva", "Modificar Reserva" y "Buscar Usuarios" -->
+<!-- NOTA: La lógica para estos modales debería ser implementada en el archivo .ts -->
