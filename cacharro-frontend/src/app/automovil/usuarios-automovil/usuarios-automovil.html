@@ -1,0 +1,98 @@
+<div class="simulacion-container">
+  <div class="simulacion-card">
+    <h2>Consulta de viajes por automovil</h2>
+
+    <div class="mb-3">
+      <a routerLink="/administrador" class="btn btn-outline-secondary">
+        ← Volver al panel
+      </a>
+    </div>
+
+    <p>Ingresa el ID del automovil para ver sus viajes.</p>
+
+    <form (ngSubmit)="buscarViajes()" #formulario="ngForm" class="busqueda-form">
+      <div class="campo">
+        <label for="idAutomovil">ID de automovil</label>
+        <input
+          id="idAutomovil"
+          name="idAutomovil"
+          type="text"
+          [(ngModel)]="idAutomovil"
+          required
+          autocomplete="off"
+          placeholder="Ej: 101"
+        />
+      </div>
+
+      <div class="acciones-form">
+        <button type="submit" [disabled]="!formulario.form.valid">Buscar</button>
+        <button type="button" class="secundario" (click)="limpiarBusqueda()">Limpiar</button>
+      </div>
+    </form>
+
+    <div *ngIf="buscar" class="resultados">
+      <h3>Viajes encontrados</h3>
+      <div *ngIf="viajes.length > 0; else sinResultados" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>ID viaje</th>
+              <th>Destino</th>
+              <th>Fecha viaje</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let viaje of viajes">
+              <td>{{ viaje.idViaje }}</td>
+              <td>{{ viaje.destino }}</td>
+              <td>{{ viaje.fechaViaje }}</td>
+              <td>
+                <span class="badge rounded-pill text-bg-primary">{{ viaje.estado }}</span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" (click)="verUsuarios(viaje)">
+                  <i class="bi bi-person-fill"></i> Ver usuarios
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #sinResultados>
+        <div class="alert alert-warning mt-3">
+          No hay viajes para ese automovil.
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div *ngIf="viajeSeleccionado" class="overlay-modal">
+    <div class="modal-card">
+      <div class="modal-header-custom">
+        <h3>Usuarios del viaje {{ viajeSeleccionado.idViaje }}</h3>
+        <button type="button" class="close-btn" (click)="cerrarUsuarios()">×</button>
+      </div>
+
+      <p class="modal-subtitle">
+        Destino: {{ viajeSeleccionado.destino }} | Fecha: {{ viajeSeleccionado.fechaViaje }}
+      </p>
+
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            *ngFor="let usuario of usuarios">
+          <div>
+            <div class="fw-semibold">{{ usuario.nombre }}</div>
+            <small class="text-muted">Documento: {{ usuario.cedula }}</small>
+          </div>
+          <span class="badge text-bg-secondary">ID {{ usuario.idUsuario }}</span>
+        </li>
+      </ul>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="cerrarUsuarios()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<div class="destinos-container">
+  <div class="destinos-card">
+    <h2>Administrar destinos</h2>
+
+    <div class="acciones-superior">
+      <a routerLink="/administrador" class="btn btn-outline-secondary">
+        ← Volver al panel
+      </a>
+
+      <button class="btn btn-primary" (click)="abrirNuevo()">
+        Agregar nuevo destino
+      </button>
+    </div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID Destino</th>
+            <th>Nombre</th>
+            <th>Tarifa</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let d of destinos()">
+            <td>{{ d.idDestino }}</td>
+            <td>{{ d.nombreDestino }}</td>
+            <td>{{ d.tarifaDestino | currency:'COP':'symbol':'1.0-0' }}</td>
+            <td class="d-flex gap-2">
+              <button
+                class="btn btn-sm btn-outline-warning"
+                title="Modificar destino"
+                (click)="editarDestino(d)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button
+                class="btn btn-sm btn-outline-danger"
+                title="Eliminar destino"
+                (click)="eliminarDestino(d.idDestino)">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="destinos().length === 0">
+            <td colspan="4" class="text-center text-muted py-4">
+              No hay destinos registrados.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="mostrarFormulario" class="overlay-modal">
+    <div class="modal-card">
+      <div class="modal-header-custom">
+        <h3>{{ modoEdicion ? 'Modificar destino' : 'Agregar nuevo destino' }}</h3>
+        <button type="button" class="close-btn" (click)="cerrarFormulario()">×</button>
+      </div>
+
+      <div class="campo" *ngIf="modoEdicion">
+        <label>ID destino</label>
+        <input type="text" [value]="destino.idDestino" disabled />
+      </div>
+
+      <div class="campo">
+        <label for="idDestino">ID destino</label>
+        <input
+          id="idDestino"
+          name="idDestino"
+          type="text"
+          [(ngModel)]="destino.idDestino"
+          [disabled]="modoEdicion"
+          placeholder="Ej: 1"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="nombreDestino">Nombre de destino</label>
+        <input
+          id="nombreDestino"
+          name="nombreDestino"
+          type="text"
+          [(ngModel)]="destino.nombreDestino"
+          placeholder="Ej: Bogotá"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="tarifaDestino">Tarifa</label>
+        <input
+          id="tarifaDestino"
+          name="tarifaDestino"
+          type="number"
+          min="1"
+          [(ngModel)]="destino.tarifaDestino"
+          placeholder="Ej: 60000"
+        />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-success" (click)="guardar()">
+          {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button class="btn btn-secondary" (click)="cerrarFormulario()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,13 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Navegacion } from './navegacion/navegacion';
+import { NavegacionComponent } from './navegacion/navegacion';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navegacion],
+  standalone: true,
+  imports: [NavegacionComponent, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('bueeeee');
+export class AppComponent {
+  title = 'cacharro-frontend';
 }
