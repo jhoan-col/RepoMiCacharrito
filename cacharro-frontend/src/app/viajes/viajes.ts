@@ -9,7 +9,7 @@ import { ViajesService } from '../servicios/viajes';
   standalone: true,
   imports: [FormsModule, CommonModule],
   templateUrl: './viajes.html',
-  styleUrl: './viajes.css',
+  styleUrls: ['./viajes.css'],
 })
 export class ViajesComponent implements OnInit {
   viajes = signal<Viajes[]>([]);

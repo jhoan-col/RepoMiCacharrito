@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navegacion',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './navegacion.html',
-  styleUrl: './navegacion.css',
+  styleUrls: ['./navegacion.css'],
 })
 export class Navegacion {}

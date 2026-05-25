@@ -1,0 +1,230 @@
+<div class="container py-4">
+
+    <h1 class="fw-bold text-primary mb-4">
+        Gestión de Reservas
+    </h1>
+
+    <!-- Acciones principales -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100 py-3"
+                    (click)="listarReservas()">
+                Listar Reservas
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-info text-white w-100 py-3"
+                    (click)="buscarReserva()">
+                Buscar Reserva
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-warning w-100 py-3"
+                    (click)="consultarReserva()">
+                Consultar Reserva
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-danger w-100 py-3"
+                    (click)="cancelarReserva()">
+                Cancelar Reserva
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Datos de búsqueda -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">
+                Datos de Reserva
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        ID Reserva
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        [(ngModel)]="reserva.idReserva">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Estado
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        [(ngModel)]="estadoBusqueda">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Fecha Reserva
+                    </label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        [(ngModel)]="fechaBusqueda">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Búsquedas -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-secondary text-white">
+            <h5 class="m-0">
+                Filtros
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <button class="btn btn-success w-100"
+                            (click)="buscarPorEstado()">
+                        Buscar por Estado
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-success w-100"
+                            (click)="buscarPorFecha()">
+                        Buscar por Fecha
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">
+                Lista de Reservas
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="text-center">
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Viaje</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                            <th>Puesto</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-center">
+
+                        @for (r of reservas(); track r.idReserva) {
+
+                        <tr>
+
+                            <td>{{ r.idReserva }}</td>
+
+                            <td>
+                                {{ r.idUsuario?.idUsuario }}
+                            </td>
+
+                            <td>
+                                {{ r.idViaje?.idViaje }}
+                            </td>
+
+                            <td>
+
+                                <span
+                                    class="badge"
+                                    [ngClass]="{
+                                      'bg-success': r.estado === 'asignado',
+                                      'bg-danger': r.estado === 'cancelado',
+                                      'bg-primary': r.estado === 'pagado'
+                                    }">
+
+                                    {{ r.estado }}
+
+                                </span>
+
+                            </td>
+
+                            <td>{{ r.totalPagar }}</td>
+
+                            <td>{{ r.fechaReserva }}</td>
+
+                            <td>{{ r.numeroPuesto }}</td>
+
+                            <td>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    (click)="eliminarReserva(r.idReserva)">
+
+                                    Eliminar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        } @empty {
+
+                        <tr>
+
+                            <td colspan="8"
+                                class="text-center text-muted py-4">
+
+                                No existen reservas registradas
+
+                            </td>
+
+                        </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -13,7 +13,7 @@ import { AdministradorService } from '../servicios/administrador';
   standalone: true, // Asegúrate de que sea standalone si no usas módulos
   imports: [CommonModule, FormsModule],
   templateUrl: './administrador.html',
-  styleUrl: './administrador.css',
+  styleUrls: ['./administrador.css'],
 })
 export class AdministradorComponent implements OnInit {
   
