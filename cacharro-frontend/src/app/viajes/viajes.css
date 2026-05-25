@@ -1,0 +1,96 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #f4f7f6 0%, #eef3f8 100%);
+}
+
+.viajes-page {
+    max-width: 1400px;
+}
+
+.hero-reservas {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 18px 40px rgba(13, 110, 253, 0.22);
+}
+
+.hero-reservas .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+}
+
+.hero-reservas h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero-reservas .lead {
+    max-width: 650px;
+    margin: 0;
+    opacity: 0.95;
+}
+
+.filtros-panel,
+.disponibilidad-card,
+.reserva-card {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.viaje-item {
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    padding: 18px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+}
+
+.viaje-item:hover {
+    transform: translateY(-3px);
+    border-color: #0d6efd;
+    box-shadow: 0 12px 28px rgba(13, 110, 253, 0.12);
+}
+
+.viaje-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.empty-state {
+    border: 1px dashed #cfd8e3;
+    border-radius: 16px;
+    background: #fbfcfe;
+}
+
+.summary-box {
+    background: #f8faff;
+    border: 1px solid #dfe8f5;
+}
+
+.paginacion {
+    padding-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .hero-reservas {
+        padding: 22px;
+    }
+
+    .hero-reservas h1 {
+        font-size: 1.7rem;
+    }
+
+    .viaje-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
