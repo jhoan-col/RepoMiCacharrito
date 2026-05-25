@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Acceso a Administrador</h2>
+    <p>Ingresa tus credenciales para entrar al panel.</p>
+
+    <form (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          [(ngModel)]="usuario"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          [(ngModel)]="contrasena"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" [disabled]="!loginForm.form.valid">
+        Iniciar sesión
+      </button>
+    </form>
+  </div>
+</div>

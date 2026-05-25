@@ -17,10 +17,16 @@ extends JpaRepository<ReservaModelo, Long>{
 
     public List<ReservaModelo> findByFechaReserva(LocalDate fechaReserva);
 
+<<<<<<< HEAD
     @Query("""
            SELECT MAX(r.numeroPuesto)
            FROM ReservaModelo r
            WHERE r.idViaje.idViaje = :idViaje
            """)
     Integer obtenerUltimoPuesto(Long idViaje);
+=======
+    // Listar usuarios de un automovil
+    public List<ReservaModelo> findByIdViaje_IdAutomovil_IdAutomovil(String idAutomovil);
+
+>>>>>>> Sebastian
 }
