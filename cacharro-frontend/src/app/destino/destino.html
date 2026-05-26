@@ -1,0 +1,218 @@
+<div class="container py-4">
+
+    <h1 class="fw-bold text-primary mb-4">
+        Gestión de Destinos
+    </h1>
+
+    <!-- Acciones principales -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100 py-3"
+                    (click)="listarDestinos()">
+                <i class="bi bi-list-ul me-2"></i>
+                Listar Destinos
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-success w-100 py-3"
+                    (click)="guardarDestino()">
+                <i class="bi bi-plus-circle-fill me-2"></i>
+                Guardar Destino
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-info text-white w-100 py-3"
+                    (click)="buscarDestino()">
+                <i class="bi bi-search me-2"></i>
+                Buscar Destino
+            </button>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-danger w-100 py-3"
+                    (click)="eliminarDestino()">
+                <i class="bi bi-trash-fill me-2"></i>
+                Eliminar Destino
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Formulario -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">
+                Datos del Destino
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        ID Destino
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           [(ngModel)]="destino.idDestino">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Nombre Destino
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           [(ngModel)]="destino.nombreDestino">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Tarifa
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           [(ngModel)]="destino.tarifaDestino">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Consultar tarifa -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-secondary text-white">
+            <h5 class="m-0">
+                Consultar Tarifa
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        ID Destino
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           [(ngModel)]="idBusquedaTarifa">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button class="btn btn-warning w-100"
+                            (click)="buscarTarifa()">
+
+                        Consultar Tarifa
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Tarifa Encontrada
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           [value]="tarifaEncontrada"
+                           readonly>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="m-0">
+                Lista de Destinos
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="text-center">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Destino</th>
+                            <th>Tarifa</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="text-center">
+
+                        @for (d of destinos(); track d.idDestino) {
+
+                        <tr>
+
+                            <td>
+                                {{ d.idDestino }}
+                            </td>
+
+                            <td>
+                                {{ d.nombreDestino }}
+                            </td>
+
+                            <td class="tarifa-destino">
+                                {{ d.tarifaDestino }}
+                            </td>
+
+                        </tr>
+
+                        } @empty {
+
+                        <tr>
+
+                            <td colspan="3"
+                                class="text-center text-muted py-4">
+
+                                No existen destinos registrados
+
+                            </td>
+
+                        </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

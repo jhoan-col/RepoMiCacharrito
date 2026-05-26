@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -12,6 +14,7 @@ import jakarta.persistence.Table;
 public class UsuarioModelo {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
     private Integer idUsuario;
 
@@ -31,16 +34,25 @@ public class UsuarioModelo {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaNacimiento;
 
+    @Column(name = "usuario", length = 50, unique = true)
+    private String usuario;
+
+    @Column(name = "contraseña", length = 255)
+    private String contraseña;
+
     public UsuarioModelo() {}
 
     public UsuarioModelo(Integer idUsuario, String nombre, String apellidos,
-                         String cedula, String telefono, LocalDate fechaNacimiento) {
+                         String cedula, String telefono, LocalDate fechaNacimiento,
+                         String usuario, String contraseña) {
         this.idUsuario = idUsuario;
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.cedula = cedula;
         this.telefono = telefono;
         this.fechaNacimiento = fechaNacimiento;
+        this.usuario = usuario;
+        this.contraseña = contraseña;
     }
 
     public Integer getIdUsuario() { return idUsuario; }
@@ -60,4 +72,10 @@ public class UsuarioModelo {
 
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
     public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
+
+    public String getUsuario() { return usuario; }
+    public void setUsuario(String usuario) { this.usuario = usuario; }
+
+    public String getContraseña() { return contraseña; }
+    public void setContraseña(String contraseña) { this.contraseña = contraseña; }
 }

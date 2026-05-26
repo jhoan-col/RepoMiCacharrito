@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import miCacharrito.modelo.UsuarioModelo;
@@ -50,9 +51,21 @@ public class controladoraUsuario {
     }
 
     @PostMapping("/guardarUsuario/")
-    public ResponseEntity<UsuarioModelo> guardar(@RequestBody UsuarioModelo u) {
-        repositorioUsuario.save(u);
-        return ResponseEntity.ok(u);
+    public ResponseEntity<?> guardar(@RequestBody UsuarioModelo u) {
+        try {
+            UsuarioModelo usuarioExistente = repositorioUsuario.findByCedula(u.getCedula());
+            
+            if (usuarioExistente != null) {
+                return ResponseEntity.ok(usuarioExistente);
+            }
+            
+            u.setIdUsuario(null);
+            UsuarioModelo usuarioGuardado = repositorioUsuario.save(u);
+            return ResponseEntity.ok(usuarioGuardado);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error al guardar el usuario");
+        }
     }
 
     @PutMapping("/actualizarUsuario/")
@@ -136,5 +149,18 @@ public class controladoraUsuario {
             return "Esta reserva no pertenece al usuario";
         }
         return "Reserva no encontrada";
+    }
+
+    @PostMapping("/login/")
+    public Object login(@RequestBody UsuarioModelo loginData) {
+        String usuario = loginData.getUsuario();
+        String contrasena = loginData.getContraseña();
+        
+        UsuarioModelo usuarioEncontrado = repositorioUsuario.findByUsuario(usuario);
+        
+        if (usuarioEncontrado != null && usuarioEncontrado.getContraseña().equals(contrasena)) {
+            return ResponseEntity.ok(usuarioEncontrado);
+        }
+        return "Usuario o contraseña incorrectos";
     }
 }

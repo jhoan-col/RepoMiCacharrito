@@ -1,11 +1,15 @@
 package miCacharrito.controlador;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import miCacharrito.modelo.AutomovilModelo;
+import miCacharrito.modelo.ViajesModelo;
 import miCacharrito.repositorio.AutomovilRepositorio;
+import miCacharrito.repositorio.ViajesRepositorio;
 
 @RestController
 @RequestMapping("/automovil/a/")
@@ -15,34 +19,28 @@ public class controladoraAutomovil {
     @Autowired
     private AutomovilRepositorio repositorioAutomovil;
 
+    @Autowired
+    private ViajesRepositorio repositorioViaje;
+
     @GetMapping("/listarTodo/")
-    public List<AutomovilModelo> mostrarTodos() {
+    public List<AutomovilModelo> listarTodo() {
         return repositorioAutomovil.findAll();
     }
 
     @GetMapping("/buscarId/")
-    public Object buscarId(@RequestParam("idAutomovil") int idAutomovil) {
+    public Object buscarId(@RequestParam("idAutomovil") Integer idAutomovil) {
         if (repositorioAutomovil.existsById(idAutomovil)) {
             return repositorioAutomovil.findById(idAutomovil).get();
         }
-        return "Automóvil no encontrado";
-    }
-
-    @GetMapping("/buscarNumero/")
-    public Object buscarNumero(@RequestParam("numeroAutomovil") String numeroAutomovil) {
-        AutomovilModelo a = repositorioAutomovil.findByNumeroAutomovil(numeroAutomovil);
-        if (a != null) {
-            return a;
-        }
-        return "Automóvil no encontrado";
+        return "Automovil no encontrado";
     }
 
     @GetMapping("/obtenerCapacidad/")
-    public Object obtenerCapacidad(@RequestParam("idAutomovil") int idAutomovil) {
+    public Object obtenerCapacidad(@RequestParam("idAutomovil") Integer idAutomovil) {
         if (repositorioAutomovil.existsById(idAutomovil)) {
-            return repositorioAutomovil.findById(idAutomovil).get().obtenerCapacidad();
+            return repositorioAutomovil.findById(idAutomovil).get().getCapacidad();
         }
-        return "Automóvil no encontrado";
+        return "Automovil no encontrado";
     }
 
     @PostMapping("/guardarAutomovil/")
@@ -52,22 +50,31 @@ public class controladoraAutomovil {
     }
 
     @PutMapping("/actualizarAutomovil/")
-    public Object actualizar(@RequestParam("idAutomovil") int idAutomovil,
-                             @RequestBody AutomovilModelo a) {
+    public Object actualizar(@RequestParam("idAutomovil") Integer idAutomovil, @RequestBody AutomovilModelo a) {
         if (repositorioAutomovil.existsById(idAutomovil)) {
             a.setIdAutomovil(idAutomovil);
             repositorioAutomovil.save(a);
             return ResponseEntity.ok(a);
         }
-        return "Automóvil no encontrado";
+        return "Automovil no encontrado";
     }
 
     @DeleteMapping("/eliminarAutomovil/")
-    public String eliminar(@RequestParam("idAutomovil") int idAutomovil) {
-        if (repositorioAutomovil.existsById(idAutomovil)) {
+    public ResponseEntity<String> eliminar(@RequestParam("idAutomovil") Integer idAutomovil) {
+        try {
+            if (!repositorioAutomovil.existsById(idAutomovil)) {
+                return ResponseEntity.status(404).body("Automovil no existe");
+            }
+            
+            List<ViajesModelo> viajes = repositorioViaje.findByIdAutomovil_IdAutomovil(idAutomovil);
+            if (viajes != null && !viajes.isEmpty()) {
+                return ResponseEntity.status(400).body("No se puede eliminar el automóvil porque tiene viajes programados");
+            }
+            
             repositorioAutomovil.deleteById(idAutomovil);
-            return "Automóvil eliminado";
+            return ResponseEntity.ok("Automovil eliminado correctamente");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Error al eliminar el automóvil: " + e.getMessage());
         }
-        return "Automóvil no existe";
     }
 }
