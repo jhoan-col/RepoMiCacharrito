@@ -2,6 +2,8 @@ package miCacharrito.modelo;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -10,18 +12,19 @@ import jakarta.persistence.Table;
 public class AutomovilModelo {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_automovil")
     private Integer idAutomovil;
 
-    @Column(name = "numero_auto", nullable = false, unique = true)
+    @Column(name = "numero_automovil", length = 20, nullable = false, unique = true)
     private String numeroAutomovil;
 
-    @Column(name = "capacidad_puestos", nullable = false)
-    private Integer capacidad;
+    @Column(name = "capacidad", nullable = false)
+    private int capacidad;
 
     public AutomovilModelo() {}
 
-    public AutomovilModelo(Integer idAutomovil, String numeroAutomovil, Integer capacidad) {
+    public AutomovilModelo(Integer idAutomovil, String numeroAutomovil, int capacidad) {
         this.idAutomovil = idAutomovil;
         this.numeroAutomovil = numeroAutomovil;
         this.capacidad = capacidad;
@@ -33,8 +36,6 @@ public class AutomovilModelo {
     public String getNumeroAutomovil() { return numeroAutomovil; }
     public void setNumeroAutomovil(String numeroAutomovil) { this.numeroAutomovil = numeroAutomovil; }
 
-    public Integer getCapacidad() { return capacidad; }
-    public void setCapacidad(Integer capacidad) { this.capacidad = capacidad; }
-
-    public Integer obtenerCapacidad() { return this.capacidad; }
+    public int getCapacidad() { return capacidad; }
+    public void setCapacidad(int capacidad) { this.capacidad = capacidad; }
 }
