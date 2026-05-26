@@ -1,0 +1,124 @@
+.simulacion-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(180deg, #eaf3ff 0%, #f7f9fc 100%);
+  display: grid;
+  place-items: start center;
+}
+
+.simulacion-card {
+  width: 100%;
+  max-width: 980px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.simulacion-card h2 {
+  margin: 0 0 0.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.simulacion-card p {
+  margin: 0 0 1.5rem;
+  color: #64748b;
+}
+
+.busqueda-form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.campo input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  outline: none;
+}
+
+.campo input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.acciones-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.acciones-form button {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 700;
+  background: #0d6efd;
+  color: #fff;
+}
+
+.acciones-form .secundario {
+  background: #64748b;
+}
+
+.resultados {
+  margin-top: 1.5rem;
+}
+
+.table {
+  width: 100%;
+}
+
+.overlay-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.modal-subtitle {
+  margin-top: 0.5rem;
+  color: #64748b;
+}
+
+.close-btn {
+  border: 0;
+  background: transparent;
+  font-size: 2rem;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Viajes } from '../entidades/viajes';
@@ -10,42 +10,38 @@ export class ViajesService {
 
   constructor(private httpClient: HttpClient) { }
 
-  private listaV = 'http://localhost:8080/viajes/v/listarTodo/';
-  private guardarV = 'http://localhost:8080/viajes/v/guardarViaje/';
-  private eliminarV = 'http://localhost:8080/viajes/v/eliminarViaje/';
-  private buscarIdV = 'http://localhost:8080/viajes/v/buscarId/';
-  private buscarFechaV = 'http://localhost:8080/viajes/v/buscarFecha/';
-  private buscarPuestosV = 'http://localhost:8080/viajes/v/buscarPuestos/';
+  private baseUrl = 'http://localhost:8080/viajes/v';
 
   obtenerViajes(): Observable<Viajes[]> {
-    return this.httpClient.get<Viajes[]>(this.listaV);
+    return this.httpClient.get<Viajes[]>(`${this.baseUrl}/listarTodo/`);
   }
 
-  guardarViaje(viaje: Viajes): Observable<any> {
-    return this.httpClient.post(`${this.guardarV}`, viaje);
+  guardarViaje(viaje: any): Observable<any> {
+    return this.httpClient.post(`${this.baseUrl}/guardarViaje/`, viaje);
+  }
+
+  actualizarViaje(idViaje: number, viaje: any): Observable<any> {
+    const params = new HttpParams().set('idViaje', idViaje.toString());
+    return this.httpClient.put(`${this.baseUrl}/actualizarViaje/`, viaje, { params });
   }
 
   eliminarViaje(idViaje: number): Observable<any> {
-    return this.httpClient.delete(`${this.eliminarV}`, {
-      params: { idViaje }
-    });
+    const params = new HttpParams().set('idViaje', idViaje.toString());
+    return this.httpClient.delete(`${this.baseUrl}/eliminarViaje/`, { params, responseType: 'text' });
   }
 
   buscarViaje(idViaje: number): Observable<any> {
-    return this.httpClient.get(`${this.buscarIdV}`, {
-      params: { idViaje }
-    });
+    const params = new HttpParams().set('idViaje', idViaje.toString());
+    return this.httpClient.get(`${this.baseUrl}/buscarId/`, { params });
   }
 
   buscarPorFecha(fecha: string): Observable<any> {
-    return this.httpClient.get(`${this.buscarFechaV}`, {
-      params: { fecha }
-    });
+    const params = new HttpParams().set('fecha', fecha);
+    return this.httpClient.get(`${this.baseUrl}/buscarFecha/`, { params });
   }
 
   buscarPorPuestos(puestosDisponibles: number): Observable<any> {
-    return this.httpClient.get(`${this.buscarPuestosV}`, {
-      params: { puestosDisponibles }
-    });
+    const params = new HttpParams().set('puestosDisponibles', puestosDisponibles.toString());
+    return this.httpClient.get(`${this.baseUrl}/buscarPuestos/`, { params });
   }
 }

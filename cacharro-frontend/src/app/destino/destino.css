@@ -1,61 +1,59 @@
-/* Estilos generales para el módulo de destinos */
-
-.btn i {
-    vertical-align: middle;
+.destinos-container {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+    min-height: 100vh;
 }
 
-.table-responsive {
-    max-height: 60vh;
-    overflow-y: auto;
+.destinos-card {
+    border-radius: 28px;
+    background: white;
+    padding: 2rem;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+}
+
+.destinos-card h2 {
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
 }
 
 .table th {
-    background-color: #343a40;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     color: white;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-
-.badge {
-    font-size: 0.8rem;
-    padding: 0.4em 0.7em;
-}
-
-.modal-body .form-label {
-    font-weight: 500;
-}
-
-/* Botones de acción de la tabla */
-
-.table .btn-sm {
-    padding: 0.2rem 0.5rem;
+    font-weight: 700;
+    padding: 1rem;
+    text-transform: uppercase;
     font-size: 0.75rem;
+    letter-spacing: 1px;
 }
 
-/* Campos del formulario */
-
-.form-control {
-    border-radius: 6px;
+.table td {
+    padding: 0.8rem;
+    vertical-align: middle;
 }
 
-/* Títulos */
-
-h2,
-h3,
-h4 {
-    font-weight: 600;
+.modal-card {
+    border-radius: 28px;
 }
 
-/* Tarifa destacada */
-
-.tarifa-destino {
-    font-weight: bold;
-    color: #198754;
+.campo input {
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+    padding: 0.75rem 1rem;
 }
 
-/* Filas de la tabla */
+.campo input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
 
-.table tbody tr:hover {
-    background-color: #f8f9fa;
+.btn-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
 }

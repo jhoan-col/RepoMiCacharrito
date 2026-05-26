@@ -1,5 +1,5 @@
 export interface Automovil {
-  idAutomovil: number;
-  numeroAutomovil: string;
-  capacidad: number;
+    idAutomovil: number;
+    numeroAutomovil: string;
+    capacidad: number;
 }

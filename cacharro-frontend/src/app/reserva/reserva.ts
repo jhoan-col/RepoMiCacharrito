@@ -1,233 +1,189 @@
-import {
-  Component,
-  OnInit,
-  inject,
-  PLATFORM_ID,
-  ChangeDetectorRef,
-  signal
-} from '@angular/core';
-
-import {
-  CommonModule,
-  isPlatformBrowser
-} from '@angular/common';
-
+import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef, signal } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { RouterLink } from '@angular/router';
 import { Reserva } from '../entidades/reserva';
 import { ReservaService } from '../servicios/reserva';
 
 @Component({
-  selector: 'app-reserva',
-  standalone: true,
-  imports: [FormsModule, CommonModule],
-  templateUrl: './reserva.html',
-  styleUrls: ['./reserva.css'],
+    selector: 'app-reserva',
+    standalone: true,
+    imports: [CommonModule, FormsModule, RouterLink],
+    templateUrl: './reserva.html',
+    styleUrls: ['./reserva.css'],
 })
 export class ReservaComponent implements OnInit {
+    reservas = signal<Reserva[]>([]);
+    mostrarModal = false;
+    modoEdicion = false;
+    reservaSeleccionada: any = {
+        idReserva: 0,
+        idUsuario: null,
+        idViaje: null,
+        numeroPuesto: null,
+        totalPagar: null,
+        estado: 'Reservada'
+    };
 
-  reservas = signal<Reserva[]>([]);
+    private detector = inject(PLATFORM_ID);
+    private cdr = inject(ChangeDetectorRef);
 
-  reserva: any = new Reserva();
+    constructor(private reservaService: ReservaService) {}
 
-  estadoBusqueda: string = '';
-
-  fechaBusqueda: string = '';
-
-  private detector = inject(PLATFORM_ID);
-
-  private cdr = inject(ChangeDetectorRef);
-
-  constructor(
-    private servicioReserva: ReservaService
-  ) {}
-
-  ngOnInit(): void {
-
-    if (isPlatformBrowser(this.detector)) {
-
-      this.listarReservas();
-
+    ngOnInit(): void {
+        if (isPlatformBrowser(this.detector)) {
+            this.listarReservas();
+        }
     }
 
-  }
-
-  listarReservas() {
-
-    this.servicioReserva
-      .obtenerReservas()
-      .subscribe(dato => {
-
-        this.reservas.set(dato);
-
-        console.log(dato);
-
-        this.cdr.detectChanges();
-
-      });
-
-  }
-
-  buscarReserva() {
-
-    if (!this.reserva.idReserva) {
-
-      alert('Ingrese el ID de la reserva');
-
-      return;
-
+    listarReservas(): void {
+        this.reservaService.obtenerReservas().subscribe({
+            next: (data) => {
+                console.log('Reservas cargadas:', data);
+                this.reservas.set(data);
+                this.cdr.detectChanges();
+            },
+            error: (err) => {
+                console.error('Error al cargar reservas:', err);
+                alert('No se pudo cargar la lista de reservas.');
+            }
+        });
     }
 
-    this.servicioReserva
-      .buscarReserva(this.reserva.idReserva)
-      .subscribe(dato => {
+    abrirNuevaReserva(): void {
+        this.modoEdicion = false;
+        this.reservaSeleccionada = {
+            idReserva: 0,
+            idUsuario: null,
+            idViaje: null,
+            numeroPuesto: null,
+            totalPagar: null,
+            estado: 'Reservada'
+        };
+        this.mostrarModal = true;
+    }
 
-        if (typeof dato === 'string') {
+    editarReserva(reserva: any): void {
+        console.log('Editar reserva:', reserva);
+        this.modoEdicion = true;
+        this.reservaSeleccionada = {
+            idReserva: reserva.idReserva,
+            idUsuario: reserva.idUsuario?.idUsuario,
+            idViaje: reserva.idViaje?.idViaje,
+            numeroPuesto: reserva.numeroPuesto,
+            totalPagar: reserva.totalPagar,
+            estado: reserva.estado
+        };
+        this.mostrarModal = true;
+    }
 
-          alert(dato);
+    guardarReserva(): void {
+        const idUsuario = this.reservaSeleccionada.idUsuario;
+        const idViaje = this.reservaSeleccionada.idViaje;
+        const numeroPuesto = this.reservaSeleccionada.numeroPuesto;
+        const totalPagar = this.reservaSeleccionada.totalPagar;
 
-          return;
-
+        if (!idUsuario || !idViaje || !numeroPuesto || !totalPagar) {
+            alert('Completa todos los campos.');
+            return;
         }
 
-        this.reservas.set([dato]);
-
-        this.cdr.detectChanges();
-
-      });
-
-  }
-
-  consultarReserva() {
-
-    if (!this.reserva.idReserva) {
-
-      alert('Ingrese el ID de la reserva');
-
-      return;
-
-    }
-
-    this.servicioReserva
-      .consultarReserva(this.reserva.idReserva)
-      .subscribe(dato => {
-
-        if (typeof dato === 'string') {
-
-          alert(dato);
-
-          return;
-
+        if (this.modoEdicion) {
+            const reservaActualizar = {
+                idUsuario: { idUsuario: idUsuario },
+                idViaje: { idViaje: idViaje },
+                numeroPuesto: numeroPuesto,
+                totalPagar: totalPagar,
+                estado: this.reservaSeleccionada.estado
+            };
+            this.reservaService.actualizarReserva(this.reservaSeleccionada.idReserva, reservaActualizar).subscribe({
+                next: () => {
+                    alert('Reserva actualizada correctamente.');
+                    this.cerrarModal();
+                    this.listarReservas();
+                },
+                error: (err) => {
+                    console.error('Error al actualizar:', err);
+                    alert('No se pudo actualizar la reserva.');
+                }
+            });
+        } else {
+            const nuevaReserva = {
+                idUsuario: { idUsuario: idUsuario },
+                idViaje: { idViaje: idViaje },
+                numeroPuesto: numeroPuesto,
+                totalPagar: totalPagar,
+                estado: 'Reservada',
+                fechaReserva: new Date().toISOString().split('T')[0]
+            };
+            this.reservaService.crearReserva(nuevaReserva).subscribe({
+                next: () => {
+                    alert('Reserva creada correctamente.');
+                    this.cerrarModal();
+                    this.listarReservas();
+                },
+                error: (err) => {
+                    console.error('Error al crear:', err);
+                    alert('No se pudo crear la reserva.');
+                }
+            });
         }
-
-        this.reservas.set([dato]);
-
-        this.cdr.detectChanges();
-
-      });
-
-  }
-
-  buscarPorEstado() {
-
-    if (this.estadoBusqueda.trim() === '') {
-
-      alert('Ingrese un estado');
-
-      return;
-
     }
 
-    this.servicioReserva
-      .buscarPorEstado(this.estadoBusqueda)
-      .subscribe(dato => {
-
-        if (typeof dato === 'string') {
-
-          alert(dato);
-
-          return;
-
-        }
-
-        this.reservas.set(dato);
-
-        this.cdr.detectChanges();
-
-      });
-
-  }
-
-  buscarPorFecha() {
-
-    if (this.fechaBusqueda === '') {
-
-      alert('Seleccione una fecha');
-
-      return;
-
+    registrarPago(idReserva: number): void {
+        console.log('registrarPago llamado con id:', idReserva);
+        if (!confirm('¿Registrar pago de esta reserva?')) return;
+        this.reservaService.registrarPago(idReserva).subscribe({
+            next: (respuesta: string) => {
+                alert(respuesta || 'Pago registrado correctamente.');
+                this.listarReservas();
+            },
+            error: (err) => {
+                console.error('Error al registrar pago:', err);
+                alert('No se pudo registrar el pago.');
+            }
+        });
     }
 
-    this.servicioReserva
-      .buscarPorFecha(this.fechaBusqueda)
-      .subscribe(dato => {
-
-        if (typeof dato === 'string') {
-
-          alert(dato);
-
-          return;
-
-        }
-
-        this.reservas.set(dato);
-
-        this.cdr.detectChanges();
-
-      });
-
-  }
-
-  cancelarReserva() {
-
-    if (!this.reserva.idReserva) {
-
-      alert('Ingrese el ID de la reserva');
-
-      return;
-
+    cancelarReserva(idReserva: number): void {
+        console.log('cancelarReserva llamado con id:', idReserva);
+        if (!confirm('¿Cancelar esta reserva?')) return;
+        this.reservaService.cancelarReserva(idReserva).subscribe({
+            next: (respuesta: string) => {
+                alert(respuesta || 'Reserva cancelada correctamente.');
+                this.listarReservas();
+            },
+            error: (err) => {
+                console.error('Error al cancelar:', err);
+                alert('No se pudo cancelar la reserva.');
+            }
+        });
     }
 
-    this.servicioReserva
-      .cancelarReserva(this.reserva.idReserva)
-      .subscribe(dato => {
-
-        alert(dato);
-
-        this.listarReservas();
-
-      });
-
-  }
-
-  eliminarReserva(idReserva: number) {
-
-    if (!confirm('¿Desea eliminar la reserva?')) {
-
-      return;
-
+    eliminarReserva(idReserva: number): void {
+        console.log('eliminarReserva llamado con id:', idReserva);
+        if (!confirm('¿Eliminar esta reserva? Esta acción no se puede deshacer.')) return;
+        this.reservaService.eliminarReserva(idReserva).subscribe({
+            next: (respuesta: string) => {
+                alert(respuesta || 'Reserva eliminada correctamente.');
+                this.listarReservas();
+            },
+            error: (err) => {
+                console.error('Error al eliminar:', err);
+                alert('No se pudo eliminar la reserva.');
+            }
+        });
     }
 
-    this.servicioReserva
-      .eliminarReserva(idReserva)
-      .subscribe(dato => {
-
-        console.log(dato);
-
-        this.listarReservas();
-
-      });
-
-  }
-
+    cerrarModal(): void {
+        this.mostrarModal = false;
+        this.reservaSeleccionada = {
+            idReserva: 0,
+            idUsuario: null,
+            idViaje: null,
+            numeroPuesto: null,
+            totalPagar: null,
+            estado: 'Reservada'
+        };
+    }
 }

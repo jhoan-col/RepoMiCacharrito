@@ -1,81 +1,72 @@
-import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Usuario } from '../entidades/usuario';
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { UsuarioService } from '../servicios/usuario';
 
 @Component({
   selector: 'app-usuario',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './usuario.html',
-  styleUrl: './usuario.css'
+  styleUrls: ['./usuario.css']
 })
-export class UsuarioComponent implements OnInit {
+export class UsuarioComponent {
+  cedulaBusqueda = '';
+  reservasUsuario = signal<any[]>([]);
+  busquedaRealizada = false;
+  mensajeError = '';
 
-  usuarios: Usuario[] = [];
-  modoEdicion = false;
-  idEditando = 0;
-  formulario: FormGroup;
+  private usuarioService = inject(UsuarioService);
 
-  private detector = inject(PLATFORM_ID);
-  private cdr = inject(ChangeDetectorRef);
+  buscarViajes() {
+    if (!this.cedulaBusqueda.trim()) {
+      alert('Por favor, ingresa tu número de cédula.');
+      return;
+    }
 
-  constructor(private servicio: UsuarioService, private fb: FormBuilder) {
-    this.formulario = this.fb.group({
-      idUsuario:       [0, Validators.required],
-      cedula:          ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
-      nombre:          ['', Validators.required],
-      apellidos:       ['', Validators.required],
-      telefono:        ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
-      fechaNacimiento: ['', Validators.required]
+    this.mensajeError = '';
+    this.busquedaRealizada = false;
+
+    this.usuarioService.buscarPorCedula(this.cedulaBusqueda.trim()).subscribe({
+      next: (usuario: any) => {
+        if (typeof usuario === 'string') {
+          this.mensajeError = 'No se encontró ningún usuario con esa cédula.';
+          this.reservasUsuario.set([]);
+          this.busquedaRealizada = true;
+          return;
+        }
+
+        this.usuarioService.consultarReservas(usuario.idUsuario).subscribe({
+          next: (reservas: any) => {
+            if (typeof reservas === 'string') {
+              this.reservasUsuario.set([]);
+            } else {
+              this.reservasUsuario.set(reservas);
+            }
+            this.busquedaRealizada = true;
+          },
+          error: () => {
+            this.mensajeError = 'Error al consultar las reservas.';
+            this.busquedaRealizada = true;
+          }
+        });
+      },
+      error: () => {
+        this.mensajeError = 'Error al buscar el usuario.';
+        this.busquedaRealizada = true;
+      }
     });
   }
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.detector)) {
-      this.listar();
-    }
-  }
+  cancelarReserva(idReserva: number, idUsuario: number) {
+    if (!confirm('¿Estás seguro de que deseas cancelar esta reserva?')) return;
 
-  listar(): void {
-    this.servicio.listarTodo().subscribe(data => {
-      this.usuarios = data;
-      this.cdr.detectChanges();
+    this.usuarioService.cancelarReserva(idReserva, idUsuario).subscribe({
+      next: () => {
+        alert('Reserva cancelada correctamente.');
+        this.buscarViajes();
+      },
+      error: () => alert('No se pudo cancelar la reserva.')
     });
   }
-
-  guardar(): void {
-    if (this.formulario.invalid) return;
-    const datos: Usuario = this.formulario.value;
-    if (this.modoEdicion) {
-      this.servicio.actualizar(this.idEditando, datos).subscribe(() => {
-        this.listar();
-        this.cancelar();
-      });
-    } else {
-      this.servicio.guardar(datos).subscribe(() => {
-        this.listar();
-        this.cancelar();
-      });
-    }
-  }
-
-  editar(u: Usuario): void {
-    this.modoEdicion = true;
-    this.idEditando = u.idUsuario;
-    this.formulario.patchValue(u);
-    this.formulario.get('idUsuario')?.disable();
-  }
-
-  eliminar(idUsuario: number): void {
-    this.servicio.eliminar(idUsuario).subscribe(() => this.listar());
-  }
-
-  cancelar(): void {
-    this.modoEdicion = false;
-    this.idEditando = 0;
-    this.formulario.reset({ idUsuario: 0 });
-    this.formulario.get('idUsuario')?.enable();
-  }
-}
+} 

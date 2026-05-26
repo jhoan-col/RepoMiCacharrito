@@ -6,25 +6,42 @@ import { Usuario } from '../entidades/usuario';
 @Injectable({ providedIn: 'root' })
 export class UsuarioService {
 
+  private urlBase = 'http://localhost:8080/usuario/u';
+
   constructor(private httpClient: HttpClient) {}
 
-  private base = 'http://localhost:8080/usuario/u';
-
   listarTodo(): Observable<Usuario[]> {
-    return this.httpClient.get<Usuario[]>(`${this.base}/listarTodo/`);
+    return this.httpClient.get<Usuario[]>(`${this.urlBase}/listarTodo/`);
   }
 
-  guardar(usuario: Usuario): Observable<Usuario> {
-    return this.httpClient.post<Usuario>(`${this.base}/guardarUsuario/`, usuario);
+  buscarPorCedula(cedula: string): Observable<any> {
+    const params = new HttpParams().set('cedula', cedula);
+    return this.httpClient.get(`${this.urlBase}/buscarCedula/`, { params });
   }
 
-  actualizar(idUsuario: number, usuario: Usuario): Observable<any> {
+  consultarReservas(idUsuario: number): Observable<any> {
     const params = new HttpParams().set('idUsuario', idUsuario);
-    return this.httpClient.put(`${this.base}/actualizarUsuario/`, usuario, { params });
+    return this.httpClient.get(`${this.urlBase}/consultarReserva/`, { params });
+  }
+
+  guardar(usuario: any): Observable<any> {
+    return this.httpClient.post(`${this.urlBase}/guardarUsuario/`, usuario);
+  }
+
+  actualizarUsuario(idUsuario: number, usuario: Usuario): Observable<any> {
+    const params = new HttpParams().set('idUsuario', idUsuario);
+    return this.httpClient.put(`${this.urlBase}/actualizarUsuario/`, usuario, { params });
   }
 
   eliminar(idUsuario: number): Observable<any> {
     const params = new HttpParams().set('idUsuario', idUsuario);
-    return this.httpClient.delete(`${this.base}/eliminarUsuario/`, { params, responseType: 'text' });
+    return this.httpClient.delete(`${this.urlBase}/eliminarUsuario/`, { params, responseType: 'text' });
+  }
+
+  cancelarReserva(idReserva: number, idUsuario: number): Observable<any> {
+    const params = new HttpParams()
+      .set('idReserva', idReserva)
+      .set('idUsuario', idUsuario);
+    return this.httpClient.put(`${this.urlBase}/cancelarReserva/`, null, { params, responseType: 'text' });
   }
 }
