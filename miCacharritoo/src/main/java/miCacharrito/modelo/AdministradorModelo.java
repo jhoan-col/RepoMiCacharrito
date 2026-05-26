@@ -2,6 +2,8 @@ package miCacharrito.modelo;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -10,17 +12,17 @@ import jakarta.persistence.Table;
 public class AdministradorModelo {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_administrador")
     private Integer idAdministrador;
 
-    @Column(name = "usuario", length = 50, nullable = false)
+    @Column(name = "usuario", length = 50, nullable = false, unique = true)
     private String usuario;
 
-    @Column(name = "contraseña", length = 50, nullable = false)
+    @Column(name = "contraseña", length = 255, nullable = false)
     private String contraseña;
 
-    public AdministradorModelo() {
-    }
+    public AdministradorModelo() {}
 
     public AdministradorModelo(Integer idAdministrador, String usuario, String contraseña) {
         this.idAdministrador = idAdministrador;
@@ -28,27 +30,12 @@ public class AdministradorModelo {
         this.contraseña = contraseña;
     }
 
-    public Integer getIdAdministrador() {
-        return idAdministrador;
-    }
+    public Integer getIdAdministrador() { return idAdministrador; }
+    public void setIdAdministrador(Integer idAdministrador) { this.idAdministrador = idAdministrador; }
 
-    public void setIdAdministrador(Integer idAdministrador) {
-        this.idAdministrador = idAdministrador;
-    }
+    public String getUsuario() { return usuario; }
+    public void setUsuario(String usuario) { this.usuario = usuario; }
 
-    public String getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(String usuario) {
-        this.usuario = usuario;
-    }
-
-    public String getContraseña() {
-        return contraseña;
-    }
-
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
-    }
+    public String getContraseña() { return contraseña; }
+    public void setContraseña(String contraseña) { this.contraseña = contraseña; }
 }

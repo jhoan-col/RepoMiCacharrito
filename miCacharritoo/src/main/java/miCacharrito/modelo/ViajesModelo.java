@@ -1,10 +1,7 @@
 package miCacharrito.modelo;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,82 +21,40 @@ public class ViajesModelo {
     private Long idViaje;
 
     @ManyToOne
-    @JoinColumn(name = "id_automovil", referencedColumnName = "id_automovil")
+    @JoinColumn(name = "id_automovil", nullable = false)
     private AutomovilModelo idAutomovil;
 
     @ManyToOne
-    @JoinColumn(name = "id_destino", referencedColumnName = "id_destino")
+    @JoinColumn(name = "id_destino", nullable = false)
     private DestinoModelo idDestino;
 
-    @Column(name = "fecha")
+    @Column(name = "fecha", nullable = false)
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fecha;
 
-    @Column(name = "hora_salida")
-    private LocalTime horaSalida;
+    @Column(name = "hora_salida", nullable = false)
+    private String horaSalida;
 
-    @Column(name = "puestos_disponibles")
-    private int puestosDisponibles;
+    @Column(name = "puestos_disponibles", nullable = false)
+    private Integer puestosDisponibles;
 
-    public ViajesModelo() {
+    public ViajesModelo() {}
 
-    }
+    public Long getIdViaje() { return idViaje; }
+    public void setIdViaje(Long idViaje) { this.idViaje = idViaje; }
 
-    public ViajesModelo(AutomovilModelo idAutomovil, DestinoModelo idDestino,
-                        LocalDate fecha, LocalTime horaSalida, int puestosDisponibles) {
+    public AutomovilModelo getIdAutomovil() { return idAutomovil; }
+    public void setIdAutomovil(AutomovilModelo idAutomovil) { this.idAutomovil = idAutomovil; }
 
-        this.idAutomovil = idAutomovil;
-        this.idDestino = idDestino;
-        this.fecha = fecha;
-        this.horaSalida = horaSalida;
-        this.puestosDisponibles = puestosDisponibles;
-    }
+    public DestinoModelo getIdDestino() { return idDestino; }
+    public void setIdDestino(DestinoModelo idDestino) { this.idDestino = idDestino; }
 
-    public Long getIdViaje() {
-        return idViaje;
-    }
+    public LocalDate getFecha() { return fecha; }
+    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
 
-    public void setIdViaje(Long idViaje) {
-        this.idViaje = idViaje;
-    }
+    public String getHoraSalida() { return horaSalida; }
+    public void setHoraSalida(String horaSalida) { this.horaSalida = horaSalida; }
 
-    public AutomovilModelo getIdAutomovil() {
-        return idAutomovil;
-    }
-
-    public void setIdAutomovil(AutomovilModelo idAutomovil) {
-        this.idAutomovil = idAutomovil;
-    }
-
-    public DestinoModelo getIdDestino() {
-        return idDestino;
-    }
-
-    public void setIdDestino(DestinoModelo idDestino) {
-        this.idDestino = idDestino;
-    }
-
-    public LocalDate getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
-    }
-
-    public LocalTime getHoraSalida() {
-        return horaSalida;
-    }
-
-    public void setHoraSalida(LocalTime horaSalida) {
-        this.horaSalida = horaSalida;
-    }
-
-    public int getPuestosDisponibles() {
-        return puestosDisponibles;
-    }
-
-    public void setPuestosDisponibles(int puestosDisponibles) {
-        this.puestosDisponibles = puestosDisponibles;
-    }
+    public Integer getPuestosDisponibles() { return puestosDisponibles; }
+    public void setPuestosDisponibles(Integer puestosDisponibles) { this.puestosDisponibles = puestosDisponibles; }
 }
