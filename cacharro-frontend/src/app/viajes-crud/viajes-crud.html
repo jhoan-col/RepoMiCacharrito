@@ -1,0 +1,95 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-dark text-white">
+      <h5 class="m-0">Administrar Viajes</h5>
+    </div>
+    <div class="card-body">
+      <div class="acciones-superior mb-4">
+        <a routerLink="/administrador" class="btn btn-outline-secondary">
+          ← Volver al panel
+        </a>
+        <button class="btn btn-primary" (click)="abrirModalNuevo()">
+          + Agregar nuevo viaje
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Automóvil</th>
+              <th>Destino</th>
+              <th>Fecha</th>
+              <th>Hora Salida</th>
+              <th>Puestos</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let v of viajes()">
+              <td class="text-center">{{ v.idViaje }}</td>
+              <td class="text-center">{{ v.idAutomovil?.numeroAutomovil }} (ID: {{ v.idAutomovil?.idAutomovil }})</td>
+              <td class="text-center">{{ v.idDestino?.nombreDestino }} (ID: {{ v.idDestino?.idDestino }})</td>
+              <td class="text-center">{{ v.fecha }}</td>
+              <td class="text-center">{{ v.horaSalida }}</td>
+              <td class="text-center">{{ v.puestosDisponibles }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-warning me-1" (click)="editarViaje(v)">Editar</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="eliminarViaje(v.idViaje)">Eliminar</button>
+              </td>
+            </tr>
+            <tr *ngIf="viajes().length === 0">
+              <td colspan="7" class="text-center text-muted py-4">No hay viajes registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="mostrarModal">
+  <div class="modal-card">
+    <div class="modal-header-custom">
+      <h3 class="m-0">{{ modoEdicion ? 'Editar Viaje' : 'Nuevo Viaje' }}</h3>
+      <button type="button" class="close-btn" (click)="cerrarModal()">×</button>
+    </div>
+    <form (ngSubmit)="guardarViaje()">
+      <div class="campo">
+        <label>Automóvil</label>
+        <select class="form-control" [(ngModel)]="viajeSeleccionado.idAutomovil" name="idAutomovil" required>
+          <option [value]="null">Seleccione un automóvil</option>
+          <option *ngFor="let a of automoviles" [value]="a.idAutomovil">
+            {{ a.numeroAutomovil }} (Capacidad: {{ a.capacidad }})
+          </option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Destino</label>
+        <select class="form-control" [(ngModel)]="viajeSeleccionado.idDestino" name="idDestino" required>
+          <option [value]="null">Seleccione un destino</option>
+          <option *ngFor="let d of destinos" [value]="d.idDestino">
+            {{ d.nombreDestino }} (Tarifa: {{ d.tarifaDestino | currency:'COP':'symbol':'1.0-0' }})
+          </option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Fecha</label>
+        <input type="date" class="form-control" [(ngModel)]="viajeSeleccionado.fecha" name="fecha" required>
+      </div>
+      <div class="campo">
+        <label>Hora de salida</label>
+        <input type="time" class="form-control" [(ngModel)]="viajeSeleccionado.horaSalida" name="horaSalida" required>
+      </div>
+      <div class="campo">
+        <label>Puestos disponibles</label>
+        <input type="number" class="form-control" [(ngModel)]="viajeSeleccionado.puestosDisponibles" name="puestosDisponibles" required min="1">
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

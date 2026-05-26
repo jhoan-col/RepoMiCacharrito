@@ -1,68 +1,54 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Reserva } from '../entidades/reserva';
 import { Usuario } from '../entidades/usuario';
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class ReservaService {
 
-  constructor(private httpClient: HttpClient) { }
+    constructor(private httpClient: HttpClient) { }
 
-  private urlBase = 'http://localhost:8080/reserva/r';
+    private urlBase = 'http://localhost:8080/reserva/r';
+    private adminUrlBase = 'http://localhost:8080/administrador/a';
 
-  obtenerReservas(): Observable<Reserva[]> {
-    return this.httpClient.get<Reserva[]>(`${this.urlBase}/listarTodo/`);
-  }
+    obtenerReservas(): Observable<Reserva[]> {
+        return this.httpClient.get<Reserva[]>(`${this.urlBase}/listarTodo/`);
+    }
 
-  crearReserva(reserva: Reserva): Observable<any> {
-    return this.httpClient.post(`${this.urlBase}/guardarReserva`, reserva);
-  }
+    crearReserva(reserva: any): Observable<any> {
+        return this.httpClient.post(`${this.urlBase}/guardarReserva/`, reserva);
+    }
 
-  actualizarReserva(id: number, reserva: Reserva): Observable<any> {
-    return this.httpClient.put(`${this.urlBase}/actualizarReserva/${id}`, reserva);
-  }
+    actualizarReserva(id: number, reserva: any): Observable<any> {
+        const params = new HttpParams().set('idReserva', id.toString());
+        return this.httpClient.put(`${this.urlBase}/actualizarReserva/`, reserva, { params });
+    }
 
-  cancelarReserva(idReserva: number): Observable<any> {
-    return this.httpClient.put(`${this.urlBase}/cancelarReserva/${idReserva}`, null);
-  }
+    eliminarReserva(idReserva: number): Observable<string> {
+        const params = new HttpParams().set('idReserva', idReserva.toString());
+        return this.httpClient.delete(`${this.urlBase}/eliminarReserva/`, { params, responseType: 'text' });
+    }
 
-  registrarPago(idReserva: number): Observable<any> {
-    return this.httpClient.put(`${this.urlBase}/pagar/${idReserva}`, null);
-  }
+    cancelarReserva(idReserva: number): Observable<string> {
+        const params = new HttpParams().set('idReserva', idReserva.toString());
+        return this.httpClient.put(`${this.urlBase}/cancelarReserva/`, null, { params, responseType: 'text' });
+    }
 
-  buscarReserva(idReserva: number): Observable<any> {
-    return this.httpClient.get(`${this.urlBase}/buscarId/`, { params: { idReserva } });
-  }
+    registrarPago(idReserva: number): Observable<string> {
+        const params = new HttpParams().set('idReserva', idReserva.toString());
+        return this.httpClient.put(`${this.urlBase}/registrarPago/`, null, { params, responseType: 'text' });
+    }
 
-  consultarReserva(idReserva: number): Observable<any> {
-    return this.httpClient.get(`${this.urlBase}/consultarReserva/`, { params: { idReserva } });
-  }
+    obtenerViajesPorAutomovil(idAutomovil: number): Observable<any[]> {
+        const params = new HttpParams().set('idAutomovil', idAutomovil.toString());
+        return this.httpClient.get<any[]>(`${this.adminUrlBase}/viajesPorAutomovil/`, { params });
+    }
 
-  buscarPorEstado(estado: string): Observable<any> {
-    return this.httpClient.get(`${this.urlBase}/buscarPorEstado/`, { params: { estado } });
-  }
-
-  buscarPorCedula(cedula: string): Observable<Reserva[]> {
-    return this.httpClient.get<Reserva[]>(`${this.urlBase}/buscarPorCedula/${cedula}`);
-  }
-
-  buscarPorFecha(fecha: string): Observable<Reserva[]> {
-    return this.httpClient.get<Reserva[]>(`${this.urlBase}/buscarPorFecha/`, { params: { fecha } });
-  }
-
-  eliminarReserva(idReserva: number): Observable<any> {
-    return this.httpClient.delete(`${this.urlBase}/eliminarReserva/${idReserva}`);
-  }
-
-  // Para usuarios-automovil
-  obtenerViajesPorAutomovil(idAutomovil: number): Observable<any[]> {
-    return this.httpClient.get<any[]>(`${this.urlBase}/viajesPorAutomovil/${idAutomovil}`);
-  }
-
-  obtenerUsuariosPorViaje(idViaje: number): Observable<Usuario[]> {
-    return this.httpClient.get<Usuario[]>(`${this.urlBase}/usuariosPorViaje/${idViaje}`);
-  }
+    obtenerUsuariosPorViaje(idViaje: number): Observable<any[]> {
+        const params = new HttpParams().set('idViaje', idViaje.toString());
+        return this.httpClient.get<any[]>(`${this.adminUrlBase}/usuariosPorViaje/`, { params });
+    }
 }

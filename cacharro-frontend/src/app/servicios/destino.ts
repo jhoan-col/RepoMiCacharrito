@@ -4,53 +4,49 @@ import { Observable } from 'rxjs';
 import { Destino } from '../entidades/destino';
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class DestinoService {
-  constructor(private httpClient: HttpClient) {}
+    constructor(private httpClient: HttpClient) {}
 
-  private listaD = 'http://localhost:8080/destino/d/listarTodo/';
-  private guardarD = 'http://localhost:8080/destino/d/guardarDestino/';
-  private actualizarD = 'http://localhost:8080/destino/d/actualizarDestino/';
-  private eliminarD = 'http://localhost:8080/destino/d/eliminarDestino/';
-  private buscarIdD = 'http://localhost:8080/destino/d/buscarId/';
-  private buscarNombreD = 'http://localhost:8080/destino/d/buscarNombre/';
-  private buscarTarifaD = 'http://localhost:8080/destino/d/buscarTarifa/';
+    private listaD = 'http://localhost:8080/destino/d/listarTodo/';
+    private guardarD = 'http://localhost:8080/destino/d/guardarDestino/';
+    private actualizarD = 'http://localhost:8080/destino/d/actualizarDestino/';
+    private eliminarD = 'http://localhost:8080/destino/d/eliminarDestino/';
+    private buscarIdD = 'http://localhost:8080/destino/d/buscarId/';
+    private buscarNombreD = 'http://localhost:8080/destino/d/buscarNombre/';
+    private buscarTarifaD = 'http://localhost:8080/destino/d/buscarTarifa/';
 
-  obtenerDestinos(): Observable<Destino[]> {
-    return this.httpClient.get<Destino[]>(this.listaD);
-  }
+    obtenerDestinos(): Observable<Destino[]> {
+        return this.httpClient.get<Destino[]>(this.listaD);
+    }
 
-  guardarDestino(destino: Destino): Observable<any> {
-    return this.httpClient.post(this.guardarD, destino);
-  }
+    guardarDestino(destino: any): Observable<any> {
+        return this.httpClient.post(this.guardarD, destino);
+    }
 
-  actualizarDestino(idDestino: string, destino: Destino): Observable<any> {
-    const params = new HttpParams().set('idDestino', idDestino);
-    return this.httpClient.put(this.actualizarD, destino, { params });
-  }
+    actualizarDestino(idDestino: number, destino: Destino): Observable<any> {
+        const params = new HttpParams().set('idDestino', idDestino.toString());
+        return this.httpClient.put(this.actualizarD, destino, { params });
+    }
 
-  eliminarDestino(idDestino: string): Observable<any> {
-    return this.httpClient.delete(this.eliminarD, {
-      params: { idDestino },
-    });
-  }
+    eliminarDestino(idDestino: number): Observable<string> {
+        const params = new HttpParams().set('idDestino', idDestino.toString());
+        return this.httpClient.delete(this.eliminarD, { params, responseType: 'text' });
+    }
 
-  buscarDestino(idDestino: string): Observable<any> {
-    return this.httpClient.get(this.buscarIdD, {
-      params: { idDestino },
-    });
-  }
+    buscarDestino(idDestino: number): Observable<any> {
+        const params = new HttpParams().set('idDestino', idDestino.toString());
+        return this.httpClient.get(this.buscarIdD, { params });
+    }
 
-  buscarPorNombre(nombreDestino: string): Observable<any> {
-    return this.httpClient.get(this.buscarNombreD, {
-      params: { nombreDestino },
-    });
-  }
+    buscarPorNombre(nombreDestino: string): Observable<any> {
+        const params = new HttpParams().set('nombreDestino', nombreDestino);
+        return this.httpClient.get(this.buscarNombreD, { params });
+    }
 
-  buscarTarifa(idDestino: string): Observable<any> {
-    return this.httpClient.get(this.buscarTarifaD, {
-      params: { idDestino },
-    });
-  }
+    buscarTarifa(idDestino: number): Observable<any> {
+        const params = new HttpParams().set('idDestino', idDestino.toString());
+        return this.httpClient.get(this.buscarTarifaD, { params });
+    }
 }

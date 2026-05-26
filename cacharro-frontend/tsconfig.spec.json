@@ -4,10 +4,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
-<<<<<<< HEAD
-=======
     "rootDir": "./src/app",
->>>>>>> Sebastian
     "types": [
       "vitest/globals"
     ]
