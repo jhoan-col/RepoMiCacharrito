@@ -13,6 +13,7 @@ import miCacharrito.modelo.ViajesModelo;
 import miCacharrito.repositorio.UsuarioRepositorio;
 import miCacharrito.repositorio.ReservaRepositorio;
 import miCacharrito.repositorio.ViajesRepositorio;
+import Util.CifrarContrasena;
 
 @RestController
 @RequestMapping("/usuario/u/")
@@ -56,11 +57,16 @@ public class controladoraUsuario {
             UsuarioModelo usuarioExistente = repositorioUsuario.findByCedula(u.getCedula());
             
             if (usuarioExistente != null) {
+                usuarioExistente.setContraseña(null);
                 return ResponseEntity.ok(usuarioExistente);
             }
             
             u.setIdUsuario(null);
+            if (u.getContraseña() != null && !u.getContraseña().isEmpty()) {
+                u.setContraseña(CifrarContrasena.cifrar(u.getContraseña()));
+            }
             UsuarioModelo usuarioGuardado = repositorioUsuario.save(u);
+            usuarioGuardado.setContraseña(null);
             return ResponseEntity.ok(usuarioGuardado);
         } catch (Exception e) {
             e.printStackTrace();
@@ -73,7 +79,11 @@ public class controladoraUsuario {
                              @RequestBody UsuarioModelo u) {
         if (repositorioUsuario.existsById(idUsuario)) {
             u.setIdUsuario(idUsuario);
+            if (u.getContraseña() != null && !u.getContraseña().isEmpty()) {
+                u.setContraseña(CifrarContrasena.cifrar(u.getContraseña()));
+            }
             repositorioUsuario.save(u);
+            u.setContraseña(null);
             return ResponseEntity.ok(u);
         }
         return "Usuario no encontrado";
@@ -158,7 +168,9 @@ public class controladoraUsuario {
         
         UsuarioModelo usuarioEncontrado = repositorioUsuario.findByUsuario(usuario);
         
-        if (usuarioEncontrado != null && usuarioEncontrado.getContraseña().equals(contrasena)) {
+        if (usuarioEncontrado != null && 
+            CifrarContrasena.verificar(contrasena, usuarioEncontrado.getContraseña())) {
+            usuarioEncontrado.setContraseña(null);
             return ResponseEntity.ok(usuarioEncontrado);
         }
         return "Usuario o contraseña incorrectos";

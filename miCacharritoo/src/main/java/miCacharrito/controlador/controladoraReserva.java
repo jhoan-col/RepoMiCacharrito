@@ -12,7 +12,7 @@ import miCacharrito.repositorio.ReservaRepositorio;
 
 @RestController
 @RequestMapping("/reserva/r/")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "http://localhost:4200/")
 public class controladoraReserva {
 
     @Autowired
@@ -29,24 +29,6 @@ public class controladoraReserva {
             return repositorioReserva.findById(idReserva).get();
         }
         return "Reserva no encontrada";
-    }
-
-    @GetMapping("/buscarPorEstado/")
-    public Object buscarPorEstado(@RequestParam("estado") String estado) {
-        List<ReservaModelo> r = repositorioReserva.findByEstado(estado);
-        if (r.isEmpty()) {
-            return "No se encontraron reservas con ese estado";
-        }
-        return r;
-    }
-
-    @GetMapping("/buscarPorFecha/")
-    public Object buscarPorFecha(@RequestParam("fechaReserva") LocalDate fechaReserva) {
-        List<ReservaModelo> r = repositorioReserva.findByFechaReserva(fechaReserva);
-        if (r.isEmpty()) {
-            return "No se encontraron reservas en esa fecha";
-        }
-        return r;
     }
 
     @PostMapping("/guardarReserva/")
@@ -73,27 +55,5 @@ public class controladoraReserva {
             return "Reserva eliminada";
         }
         return "Reserva no existe";
-    }
-
-    @PutMapping("/cancelarReserva/")
-    public Object cancelarReserva(@RequestParam("idReserva") Long idReserva) {
-        if (repositorioReserva.existsById(idReserva)) {
-            ReservaModelo reserva = repositorioReserva.findById(idReserva).get();
-            reserva.setEstado("Cancelada");
-            repositorioReserva.save(reserva);
-            return "Reserva cancelada correctamente";
-        }
-        return "Reserva no encontrada";
-    }
-
-    @PutMapping("/registrarPago/")
-    public Object registrarPago(@RequestParam("idReserva") Long idReserva) {
-        if (repositorioReserva.existsById(idReserva)) {
-            ReservaModelo reserva = repositorioReserva.findById(idReserva).get();
-            reserva.setEstado("Pagada");
-            repositorioReserva.save(reserva);
-            return "Pago registrado correctamente";
-        }
-        return "Reserva no encontrada";
     }
 }

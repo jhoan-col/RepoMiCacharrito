@@ -36,7 +36,7 @@ public class ViajesModelo {
     private String horaSalida;
 
     @Column(name = "puestos_disponibles", nullable = false)
-    private Integer puestosDisponibles;
+    private int puestosDisponibles;
 
     public ViajesModelo() {}
 
@@ -55,6 +55,6 @@ public class ViajesModelo {
     public String getHoraSalida() { return horaSalida; }
     public void setHoraSalida(String horaSalida) { this.horaSalida = horaSalida; }
 
-    public Integer getPuestosDisponibles() { return puestosDisponibles; }
-    public void setPuestosDisponibles(Integer puestosDisponibles) { this.puestosDisponibles = puestosDisponibles; }
+    public int getPuestosDisponibles() { return puestosDisponibles; }
+    public void setPuestosDisponibles(int puestosDisponibles) { this.puestosDisponibles = puestosDisponibles; }
 }

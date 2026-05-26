@@ -9,17 +9,7 @@ import org.springframework.stereotype.Repository;
 import miCacharrito.modelo.ViajesModelo;
 
 @Repository
-public interface ViajesRepositorio 
-extends JpaRepository<ViajesModelo, Long>{
-
-    public List<ViajesModelo> findByFecha(LocalDate fecha);
-
-    public List<ViajesModelo> findByPuestosDisponibles(int puestosDisponibles);
-    
-    //Sebastian - Usuario
-    public List<ViajesModelo>
-    findByIdDestino_IdDestinoAndFecha(
-            Long idDestino,
-            LocalDate fecha);
-
+public interface ViajesRepositorio extends JpaRepository<ViajesModelo, Long> {
+    List<ViajesModelo> findByFecha(LocalDate fecha);
+    List<ViajesModelo> findByPuestosDisponibles(int puestosDisponibles);
 }

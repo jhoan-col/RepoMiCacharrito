@@ -24,12 +24,6 @@ public class AutomovilModelo {
 
     public AutomovilModelo() {}
 
-    public AutomovilModelo(Integer idAutomovil, String numeroAutomovil, int capacidad) {
-        this.idAutomovil = idAutomovil;
-        this.numeroAutomovil = numeroAutomovil;
-        this.capacidad = capacidad;
-    }
-
     public Integer getIdAutomovil() { return idAutomovil; }
     public void setIdAutomovil(Integer idAutomovil) { this.idAutomovil = idAutomovil; }
 

@@ -7,9 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import miCacharrito.modelo.DestinoModelo;
-import miCacharrito.modelo.ViajesModelo;
 import miCacharrito.repositorio.DestinoRepositorio;
-import miCacharrito.repositorio.ViajesRepositorio;
 
 @RestController
 @RequestMapping("/destino/d/")
@@ -18,9 +16,6 @@ public class controladoraDestino {
 
     @Autowired
     private DestinoRepositorio repositorioDestino;
-
-    @Autowired
-    private ViajesRepositorio repositorioViaje;
 
     @GetMapping("/listarTodo/")
     public List<DestinoModelo> listarTodo() {
@@ -56,17 +51,9 @@ public class controladoraDestino {
 
     @PostMapping("/guardarDestino/")
     public ResponseEntity<DestinoModelo> guardar(@RequestBody DestinoModelo d) {
-        try {
-            DestinoModelo nuevoDestino = new DestinoModelo();
-            nuevoDestino.setIdDestino(null);
-            nuevoDestino.setNombreDestino(d.getNombreDestino());
-            nuevoDestino.setTarifaDestino(d.getTarifaDestino());
-            DestinoModelo destinoGuardado = repositorioDestino.save(nuevoDestino);
-            return ResponseEntity.ok(destinoGuardado);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(500).body(null);
-        }
+        d.setIdDestino(null);
+        DestinoModelo destinoGuardado = repositorioDestino.save(d);
+        return ResponseEntity.ok(destinoGuardado);
     }
 
     @PutMapping("/actualizarDestino/")
@@ -80,21 +67,11 @@ public class controladoraDestino {
     }
 
     @DeleteMapping("/eliminarDestino/")
-    public ResponseEntity<String> eliminar(@RequestParam("idDestino") Integer idDestino) {
-        try {
-            if (!repositorioDestino.existsById(idDestino)) {
-                return ResponseEntity.status(404).body("Destino no existe");
-            }
-            
-            List<ViajesModelo> viajes = repositorioViaje.findByIdDestino_IdDestino(idDestino);
-            if (viajes != null && !viajes.isEmpty()) {
-                return ResponseEntity.status(400).body("No se puede eliminar el destino porque tiene viajes asociados");
-            }
-            
+    public String eliminar(@RequestParam("idDestino") Integer idDestino) {
+        if (repositorioDestino.existsById(idDestino)) {
             repositorioDestino.deleteById(idDestino);
-            return ResponseEntity.ok("Destino eliminado correctamente");
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error al eliminar el destino");
+            return "Destino eliminado";
         }
+        return "Destino no existe";
     }
 }

@@ -24,12 +24,6 @@ public class DestinoModelo {
 
     public DestinoModelo() {}
 
-    public DestinoModelo(Integer idDestino, String nombreDestino, double tarifaDestino) {
-        this.idDestino = idDestino;
-        this.nombreDestino = nombreDestino;
-        this.tarifaDestino = tarifaDestino;
-    }
-
     public Integer getIdDestino() { return idDestino; }
     public void setIdDestino(Integer idDestino) { this.idDestino = idDestino; }
 

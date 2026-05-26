@@ -7,9 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import miCacharrito.modelo.AutomovilModelo;
-import miCacharrito.modelo.ViajesModelo;
 import miCacharrito.repositorio.AutomovilRepositorio;
-import miCacharrito.repositorio.ViajesRepositorio;
 
 @RestController
 @RequestMapping("/automovil/a/")
@@ -18,9 +16,6 @@ public class controladoraAutomovil {
 
     @Autowired
     private AutomovilRepositorio repositorioAutomovil;
-
-    @Autowired
-    private ViajesRepositorio repositorioViaje;
 
     @GetMapping("/listarTodo/")
     public List<AutomovilModelo> listarTodo() {
@@ -31,14 +26,6 @@ public class controladoraAutomovil {
     public Object buscarId(@RequestParam("idAutomovil") Integer idAutomovil) {
         if (repositorioAutomovil.existsById(idAutomovil)) {
             return repositorioAutomovil.findById(idAutomovil).get();
-        }
-        return "Automovil no encontrado";
-    }
-
-    @GetMapping("/obtenerCapacidad/")
-    public Object obtenerCapacidad(@RequestParam("idAutomovil") Integer idAutomovil) {
-        if (repositorioAutomovil.existsById(idAutomovil)) {
-            return repositorioAutomovil.findById(idAutomovil).get().getCapacidad();
         }
         return "Automovil no encontrado";
     }
@@ -60,21 +47,11 @@ public class controladoraAutomovil {
     }
 
     @DeleteMapping("/eliminarAutomovil/")
-    public ResponseEntity<String> eliminar(@RequestParam("idAutomovil") Integer idAutomovil) {
-        try {
-            if (!repositorioAutomovil.existsById(idAutomovil)) {
-                return ResponseEntity.status(404).body("Automovil no existe");
-            }
-            
-            List<ViajesModelo> viajes = repositorioViaje.findByIdAutomovil_IdAutomovil(idAutomovil);
-            if (viajes != null && !viajes.isEmpty()) {
-                return ResponseEntity.status(400).body("No se puede eliminar el automóvil porque tiene viajes programados");
-            }
-            
+    public String eliminar(@RequestParam("idAutomovil") Integer idAutomovil) {
+        if (repositorioAutomovil.existsById(idAutomovil)) {
             repositorioAutomovil.deleteById(idAutomovil);
-            return ResponseEntity.ok("Automovil eliminado correctamente");
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error al eliminar el automóvil: " + e.getMessage());
+            return "Automovil eliminado";
         }
+        return "Automovil no existe";
     }
 }
